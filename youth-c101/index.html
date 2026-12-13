@@ -103,6 +103,20 @@ nav .links a{padding:12px 4px}
 .matrix .cell span{font:700 14px/1 "Roboto Condensed",sans-serif;text-transform:uppercase}
 .matrix .mini{display:flex;gap:2px;width:100%}
 .matrix .mini i{display:block;height:8px;border-radius:2px}
+.smkey{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:15px}
+.smkey span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+.smkey .k1::before{background:#9BC7B4}.smkey .k2::before{background:var(--yel)}
+.smflow{display:flex;flex-wrap:wrap;gap:14px 34px}
+.smflow .c{position:relative;flex:1 1 180px;max-width:260px;background:var(--card);border:2px solid #9BC7B4;border-radius:16px;padding:14px 16px}
+.smflow .c:not(:last-child)::after{content:"\2192";position:absolute;right:-27px;top:50%;transform:translateY(-50%);font:700 20px/1 Poppins,sans-serif;color:var(--sage)}
+.smflow .c b,.smgrid .c b{display:block;font:700 16px/1.2 Poppins,sans-serif;text-transform:uppercase;margin-bottom:6px}
+.smflow .c ul{margin:6px 0 0;padding-left:18px;font-size:14px}.smflow .c li{margin-bottom:3px}
+.smflow .c .soon{color:var(--muted)}
+.smflow .c p,.smgrid .c p{margin:0;font-size:15px}
+.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.smgrid .c{background:#fdf0c0;color:#3a3215;border:2px solid var(--yel);border-radius:16px;padding:14px 16px}
+.smgrid .c small{display:block;margin-top:8px;font-size:13px;color:#6b5d22}
+@media(max-width:640px){.smflow{flex-direction:column}.smflow .c{max-width:none}.smflow .c:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}}
 .rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
 .rules li{background:var(--soft);border-radius:14px;padding:14px 16px}
 .rules b{display:block;font-family:Poppins,sans-serif;text-transform:uppercase;font-size:16px;margin-bottom:2px}
@@ -210,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero .in{align-self:end;padding-bottom:12px}
   .cta .btn.big{width:100%}
   .cta a{width:100%;text-align:center}
-  nav .links{gap:10px;font-size:14px}nav .links a:first-child{display:none}
+  nav .links{gap:10px;font-size:13px}nav .links a:first-child{display:none}
   .logo{font-size:17px;white-space:nowrap}
   .stage .top{padding:10px 14px}
   .ticks{gap:4px}.ticks i{width:12px}
@@ -227,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav>
   <a class="logo" href="#home"><i>C101</i>Youth C101</a>
-  <div class="links"><a href="#modules">Big questions</a><a href="#mentors">For mentors</a></div>
+  <div class="links"><a href="#modules">Big questions</a><a href="#mentors">For mentors</a><a href="#sitemap">Site map</a></div>
 </nav>
 
 <!-- HOME -->
@@ -289,6 +303,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 </main>
 
+<!-- SITE MAP -->
+<main id="v-sitemap" class="view">
+  <section class="band dark">
+    <div class="wrap">
+      <div class="outline">Site map</div>
+      <h1 style="margin:10px 0 14px">How people <span class="yel">move through it</span></h1>
+      <p style="max-width:62ch;color:#dbe7e1">Built from the site's own settings, so it updates whenever the site does. Unlike a fixed course, there's no required order: every question stands on its own, so a first-timer can start anywhere.</p>
+      <div class="smkey"><span class="k1">Built and live</span><span class="k2">Idea, not built yet</span></div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap"><div class="lbl">Student side</div><h2 style="margin:6px 0 20px">What students and seekers see</h2><div class="smflow" id="sm-student"></div>
+    <h3 style="margin:30px 0 12px">Then one of four ways through it</h3><div class="smflow" id="sm-modes"></div>
+    <h3 style="margin:30px 0 12px">Ideas for the student side</h3><div class="smgrid" id="sm-ideas-s"></div></div></section>
+  <section class="band pale"><div class="wrap"><div class="lbl">Mentor portal</div><h2 style="margin:6px 0 20px">What leaders see</h2><div class="smflow" id="sm-mentor"></div>
+    <h3 style="margin:30px 0 12px">Ideas for the mentor side</h3><div class="smgrid" id="sm-ideas-m"></div></div></section>
+  <section class="band"><div class="wrap"><div class="lbl">Open questions</div><ul class="rules" id="sm-q" style="max-width:760px"></ul></div></section>
+</main>
+
 <!-- MENTOR PORTAL -->
 <main id="v-mentors" class="view">
   <section class="band dark">
@@ -343,7 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <footer class="band" style="padding-block:28px">
-  <div class="wrap"><span>Youth C101 (working name) · draft v0.1 · <a href="#mentors">Mentor portal</a></span><span>Adapted from Course 101 (course101.online)</span></div>
+  <div class="wrap"><span>Youth C101 (working name) · draft v0.1 · <a href="#mentors">Mentor portal</a> · <a href="#sitemap">Site map</a></span><span>Adapted from Course 101 (course101.online)</span></div>
 </footer>
 
 <!-- STAGE: presenter and explore -->
@@ -651,10 +683,50 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- routing ---------- */
+const IDEAS=[
+ {side:'s',t:'Testimony strip',d:'Short videos of high schoolers telling their own stories, on the homepage.',where:'Homepage'},
+ {side:'s',t:'Testimony at the end',d:'A 60-second "how this question hit me" clip before Take a step.',where:'End of every question'},
+ {side:'s',t:'Type your answer',d:'A box at every pause and question. Keep it private, or send it to a leader.',where:'Every pause and question'},
+ {side:'s',t:'Live answer wall',d:'In groups, everyone types on their phone and answers show on the shared screen.',where:'Video with pauses, talk from the front, small group'},
+ {side:'m',t:'Clip library',d:'Pick a testimony video to play in the session.',where:'Session plan and presenter'},
+ {side:'m',t:'See sent answers',d:'Read what students chose to send, to follow up one-on-one.',where:'Mentor portal'}
+];
+const OPENQ=[['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Typed answers','Should they stay private on the phone, or be sent to a leader? Sending them needs a small free backend.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
+function paintSitemap(){
+  const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
+  const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
+  $('#sm-student').innerHTML=[
+    card('Homepage','<p>One Start button. The big questions are listed below it, in no set order.</p>'),
+    card('1. Pick a big question',ul(MODS.map(m=>[m.q,!m.live]))),
+    card("2. Who's going through it?",ul(WHO.map(w=>[w[1]]))),
+    card('3. How?',ul(FMTS().map(f=>[f[1]+(f[0]==='lecture'||f[0]==='discuss'?' (groups)':'')]))),
+    card('4. How much time?',ul([['3 minutes alone, 5 in a group'],['15 minutes'],['30 minutes']]))
+  ].join('');
+  $('#sm-modes').innerHTML=[
+    card('Self-paced','<p>One idea per screen on your own phone: reel, life in weeks, poll, two options, reflection box. 30 minutes adds go-deeper writing.</p>'),
+    card('Video with pauses','<p>Plays on its own, then stops on a question with a timer and picks back up.</p>'),
+    card('Talk from the front','<p>Shared screen with every talk point and one question. Uses the mentor presenter.</p>'),
+    card('Small group discussion','<p>Shared screen, a short talk, then the full question bank.</p>'),
+    card('Take a step + explore another','<p>One thing to try this week, then any other question, whenever they are curious.</p>')
+  ].join('');
+  $('#sm-mentor').innerHTML=[
+    card('Mentor portal','<p>Linked in the top bar. Students never need it. Includes mentor notes.</p>'),
+    card('Pick a module',ul(MODS.map(m=>[`${m.id}. ${m.q} · C101: ${m.c}`,!m.live]))),
+    card('Setting × time grid',`<p>${Object.keys(SETS).length} settings × ${Object.keys(LENS).length} lengths = ${Object.keys(SETS).length*Object.keys(LENS).length} plans.</p>`+ul(Object.values(SETS).map(v=>[v.name]))),
+    card('Session plan','<p>Timed steps, notes for the setting, script, verses and a copy-guide button.</p>'),
+    card('Presenter','<p>Full screen, a timer for each step, leader notes.</p>')
+  ].join('');
+  const idea=i=>`<div class="c"><b>Idea: ${i.t}</b><p>${i.d}</p><small>Fits at: ${i.where}</small></div>`;
+  $('#sm-ideas-s').innerHTML=IDEAS.filter(i=>i.side==='s').map(idea).join('');
+  $('#sm-ideas-m').innerHTML=IDEAS.filter(i=>i.side==='m').map(idea).join('');
+  $('#sm-q').innerHTML=OPENQ.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
+}
 function route(){
   const h=location.hash.slice(1)||'home';
-  const lead=/^lead-\d+$/.test(h),exp=/^explore-\d+$/.test(h),men=h==='mentors';
-  $('#v-home').classList.toggle('on',!lead&&!men);
+  const lead=/^lead-\d+$/.test(h),exp=/^explore-\d+$/.test(h),men=h==='mentors',map=h==='sitemap';
+  $('#v-home').classList.toggle('on',!lead&&!men&&!map);
+  $('#v-sitemap').classList.toggle('on',map);
+  if(map){paintSitemap();window.scrollTo(0,0)}
   $('#v-lead').classList.toggle('on',lead);
   $('#v-mentors').classList.toggle('on',men);
   if(men){paintMentor();window.scrollTo(0,0)}
