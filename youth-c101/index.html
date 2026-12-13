@@ -95,6 +95,9 @@ nav .links a{padding:12px 4px}
 .rec{background:var(--soft);border-left:6px solid var(--yel);border-radius:12px;padding:14px 18px;max-width:760px;font-size:16px}
 .rec b{display:block;margin-bottom:4px}
 @media(max-width:640px){.phone{border-width:0;border-radius:18px;height:auto;max-height:none}}
+.lastlead{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-left:6px solid var(--yel);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.lastlead b{display:block;font:700 17px/1.2 Poppins,sans-serif;text-transform:uppercase;margin:4px 0}.lastlead span{color:var(--muted);font-size:14px}
+.team{font-size:14px;color:var(--muted);margin:0 0 16px}.team a{color:var(--teal);font-weight:700}
 .quiet{margin:18px 0 0;font-size:14px;color:#b9cfc6}
 .promise{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
 .promise li{font:700 13px/1 'Roboto Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#dbe7e1;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 12px}
@@ -127,6 +130,9 @@ nav .links a{padding:12px 4px}
 .shelf-open .path{margin-top:14px}
 @media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile span{display:none}.path .mod{gap:12px;padding:12px 14px}.path .mod h3{font-size:16px}.path .mod .tag{font-size:10px;padding:5px 8px}}
 .shelf{margin-top:34px}.shelf-h{font:700 22px/1.2 Poppins,sans-serif;text-transform:uppercase;color:var(--teal);margin:0}.shelf-d{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.path .mod.live h3 .ch{color:#cfe0d8}
+nav .links a{white-space:nowrap}
+.logo i{flex:none}
 .path .mod h3 .ch{display:block;font:400 14px/1.35 Roboto,sans-serif;text-transform:none;color:var(--muted);margin-top:4px}
 .path .mod .ext{flex:none;font:700 13px/1 'Roboto Condensed',sans-serif;color:var(--teal);text-decoration:underline;white-space:nowrap}
 .poll .grp{grid-column:1/-1;font:700 13px/1 'Roboto Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel);margin-top:8px}
@@ -295,7 +301,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero .in{align-self:end;padding-bottom:12px}
   .cta .btn.big{width:100%}
   .cta a{width:100%;text-align:center}
-  nav .links{gap:12px;font-size:13px}nav .links a[href="#mentors"],nav .links a[href="#sitemap"]{display:none}
+  nav .links{gap:12px;font-size:13px}nav .links a[href="#sitemap"]{display:none}
   .logo{font-size:17px;white-space:nowrap}
   .stage .top{padding:10px 14px}
   .ticks{gap:4px}.ticks i{width:12px}
@@ -312,7 +318,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav>
   <a class="logo" href="#home"><i>C101</i>Youth C101</a>
-  <div class="links"><a href="#questions">Questions</a><a href="#me">My journey</a><a href="#mentors">For mentors</a><a href="#sitemap">Site map</a></div>
+  <div class="links"><a href="#questions">Questions</a><a href="#me">My journey</a><a href="#mentors">Lead</a></div>
 </nav>
 
 <!-- HOME -->
@@ -438,7 +444,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h3 style="margin:30px 0 12px">Then one of four ways through it</h3><div class="smflow" id="sm-modes"></div>
     <h3 style="margin:30px 0 12px">Ideas for the student side</h3><div class="smgrid" id="sm-ideas-s"></div></div></section>
   <section class="band pale"><div class="wrap"><div class="lbl">Question shelves</div><h2 style="margin:6px 0 20px">Three shelves, any order</h2><div class="smgrid shelves" id="sm-shelves"></div></div></section>
-  <section class="band pale"><div class="wrap"><div class="lbl">Mentor portal</div><h2 style="margin:6px 0 20px">What leaders see</h2><div class="smflow" id="sm-mentor"></div>
+  <section class="band pale"><div class="wrap"><div class="lbl">Leader path</div><h2 style="margin:6px 0 20px">What leaders see</h2><div class="smflow" id="sm-mentor"></div>
     <h3 style="margin:30px 0 12px">Ideas for the mentor side</h3><div class="smgrid" id="sm-ideas-m"></div></div></section>
   <section class="band"><div class="wrap"><div class="lbl">Open questions</div><ul class="rules" id="sm-q" style="max-width:760px"></ul></div></section>
 </main>
@@ -447,19 +453,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <main id="v-mentors" class="view">
   <section class="band dark">
     <div class="wrap">
-      <div class="outline">Mentor portal</div>
-      <h1 style="margin:10px 0 14px">Lead a <span class="yel">conversation</span></h1>
-      <p style="max-width:58ch;color:#dbe7e1">Everything for leaders lives here: session plans for each topic at 30, 15 or 5 minutes, notes for large group, small group, two-on-one and one-on-one, mentor notes, and a full-screen presenter with timers. Students never need to see this side.</p>
+      <div class="outline">For leaders and mentors</div>
+      <h1 style="margin:10px 0 14px">Lead a <span class="yel">session</span></h1>
+      <p style="max-width:58ch;color:#dbe7e1">Pick a topic, a group size and a length, then run it on the shared screen. Plans, timers and leader notes for every room, from one-on-one to a Friday big group.</p>
     </div>
   </section>
   <section class="band">
     <div class="wrap mp">
       <div>
-        <div class="lbl">Plan a session</div>
+        <div id="m-last"></div><div class="lbl">Plan a session</div>
         <div class="q"><h3 style="margin:14px 0 10px">Topic</h3><div class="seg" id="m-mod"></div></div>
-        <div class="q"><h3 style="margin:18px 0 6px">Who's in the room, and how long?</h3><p style="color:var(--muted);font-size:15px;margin:0 0 12px">Every topic works in every setting and length. Tap a box to open that plan.</p><div class="matrix" id="m-grid"></div></div>
+        <div class="q"><h3 style="margin:18px 0 6px">Group size and length</h3><p style="color:var(--muted);font-size:15px;margin:0 0 12px">Every topic works in every setting and length. Tap a box to open the plan, then Run it.</p><div class="matrix" id="m-grid"></div></div>
       </div>
       <div>
+        <p class="team">For the planning team: <a href="#sitemap">Site map</a> · <a href="#flows">Compare flows</a></p>
         <div class="lbl">Mentor notes</div>
         <ul class="rules" id="rules"></ul>
       </div>
@@ -472,7 +479,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="mhead band">
     <div class="wrap in">
       <div>
-        <a href="#mentors" style="color:#cfe0d8;font:700 14px/1 'Roboto Condensed',sans-serif;text-transform:uppercase;display:inline-block;padding:12px 0">← Mentor portal</a><div class="outline" id="l-num"></div>
+        <a href="#mentors" style="color:#cfe0d8;font:700 14px/1 'Roboto Condensed',sans-serif;text-transform:uppercase;display:inline-block;padding:12px 0">← Lead a session</a><div class="outline" id="l-num"></div>
         <h1 id="l-title"></h1>
         <p id="l-blurb"></p>
       </div>
@@ -483,7 +490,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap" style="padding-inline:max(5vw,16px);max-width:none">
       <div class="seg" id="l-len"><span class="lbl">Length</span></div>
       <div class="seg" id="l-set"><span class="lbl">Setting</span></div>
-      <div class="acts"><button class="ghost" id="copy">Copy guide</button><button class="btn" id="present">Run session</button></div>
+      <div class="acts"><button class="ghost" id="copy">Copy guide</button><button class="ghost" id="present-v">Run as video with pauses</button><button class="btn" id="present">Run it</button></div>
     </div>
   </div>
   <section class="band" style="padding-top:28px">
@@ -497,7 +504,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <footer class="band" style="padding-block:28px">
-  <div class="wrap"><span>Youth C101 (working name) · draft v0.1 · <a href="#mentors">For mentors</a> · <a href="#sitemap">Site map</a> · <a href="#flows">Compare flows</a></span><span>Adapted from Course 101 (course101.online)</span></div>
+  <div class="wrap"><span>Youth C101 (working name) · draft v0.1 · <a href="#mentors">Lead a session</a></span><span>Adapted from Course 101 (course101.online)</span></div>
 </footer>
 
 <!-- STAGE: presenter and explore -->
@@ -611,10 +618,14 @@ const tt=(s,len)=>(s.titles&&s.titles[len])||s.title;
 /* ---------- home ---------- */
 $('#rules').innerHTML=RULES.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
 function paintMentor(){
-  $('#m-mod').innerHTML=MODS.map(m=>`<button class="chip" data-v="${m.id}" aria-pressed="${st.mod==m.id}" ${m.live?'':'disabled style="opacity:.45"'}>${m.id}. ${m.q}<small>${shelfOf(m.shelf).name} · ${m.live?'Ready':'Coming soon'}</small></button>`).join('');
+  const rd=MODS.filter(m=>m.live);if(!rd.some(m=>m.id==st.mod))st.mod=rd[0].id;
+  $('#m-mod').innerHTML=rd.map(m=>`<button class="chip" data-v="${m.id}" aria-pressed="${st.mod==m.id}">Topic ${m.id}. ${m.q}<small>${shelfOf(m.shelf).name}</small></button>`).join('')+`<p style="color:var(--muted);font-size:14px;margin:8px 0 0;flex-basis:100%">${MODS.length-rd.length} more topics coming soon. See them all on the <a href="#questions">Questions</a> page.</p>`;
+  const ll=store.get('lastLead',null);const lm=ll&&MODS.find(m=>m.id==ll.mod&&m.live);
+  $('#m-last').innerHTML=lm?`<div class="lastlead"><div><div class="lbl">Last time you led</div><b>Topic ${lm.id}. ${lm.q}</b><span>${SETS[ll.set].name} · ${LENS[ll.len].name} · ${ll.style==='video'?'video with pauses':'you lead'}</span></div><button class="btn" id="m-again">Run it again</button></div>`:'';
   const L=Object.entries(LENS);
   $('#m-grid').innerHTML=`<div class="mh"></div>${L.map(([k,v])=>`<div class="mh">${v.name}<small>${v.sub}</small></div>`).join('')}`+Object.entries(SETS).map(([sk,sv])=>`<div class="rh">${sv.name}<small>${sv.sub}</small></div>${L.map(([lk])=>`<button class="cell" data-set="${sk}" data-len="${lk}" aria-label="${sv.name}, ${LENS[lk].name}"><b class="mini">${stepsFor(+lk).map(x=>`<i style="flex:${x.mins[lk]};background:${KINDS[x.k].c}"></i>`).join('')}</b><span>Open</span></button>`).join('')}`).join('');
 }
+$('#v-mentors').addEventListener('click',e=>{if(e.target.id==='m-again'){const ll=store.get('lastLead',null);Object.assign(st,{mod:ll.mod,set:ll.set,len:ll.len});runLead(ll.style)}});
 $('#m-mod').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;st.mod=+b.dataset.v;save();paintMentor()});
 $('#m-grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;st.set=b.dataset.set;st.len=+b.dataset.len;save();location.hash='lead-'+st.mod});
 const modRow=(sh,m,mi)=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">${sh.ordered?mi+1:'?'}</span><h3>${m.q}${m.ch?`<small class="ch">Challenge: ${m.ch}</small>`:''}${!m.live&&m.src?`<small class="ch"><a class="ext" href="${AQ+m.src}" target="_blank" rel="noopener">Read the long answer ↗</a></small>`:''}</h3><span class="tag">${m.live?'Explore':'Coming soon'}</span></div>`;
@@ -760,23 +771,24 @@ const TIMES=()=>[['3',st.who==='solo'?'3 minutes':'5 minutes','A quick taste'],[
 const WHO=[['solo','Just me','Go through it on my own'],['one','Me and one other person','A friend, mentor or leader'],['small','A small group','About 3 to 8 people'],['large','A big group','A room full of people']];
 const FMTS=()=>[['self','Self-paced','One screen at a time, on your own phone'],['video','Video with pauses','Plays like a video and stops for you to '+(st.who==='solo'?'think':'talk')],['lecture','Talk from the front','A leader walks through it, with a question or two',st.who==='solo'],['discuss','Small group discussion','A short talk, then mostly conversation',st.who==='solo']];
 const PLANS={3:'title reel options step',15:'title reel weeks small poll options hunger purpose testi reflect step',30:'title reel weeks small poll options hunger purpose testi genesis reflect deep1 deep2 talk step'};
-const askStep=(n,q,list,key,after)=>({html:`<div class="lbl">Step ${n} of 4</div><h2 style="font-size:clamp(28px,4.6vw,56px)">${q}</h2><div class="poll" id="su-${key}"></div>`,init:()=>{
-  const P=$('#su-'+key);P.innerHTML=(typeof list==='function'?list():list).map(([v,a,b,off])=>v===null?(a?`<div class="grp">${a}</div>`:`<div class="grp" style="color:rgba(255,255,255,.55);margin-top:0;text-transform:none;letter-spacing:0">${b}</div>`):`<button data-v="${v}" aria-pressed="${st[key]==v}" ${off?'disabled class="soon"':''}>${a}<small>${b}</small></button>`).join('');
-  P.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[key]=key==='mod'?+b.dataset.v:b.dataset.v;save();after()}}});
+const askStep=(n,q,list,key,after)=>({html:`<div class="lbl">Step ${n} of 2</div><h2 style="font-size:clamp(28px,4.6vw,56px)">${q}</h2><div class="poll" id="su-${key}"></div>`,init:()=>{
+  const P=$('#su-'+key);const cur=picked[key];P.innerHTML=(typeof list==='function'?list():list).map(([v,a,b,off])=>v===null?(a?`<div class="grp">${a}</div>`:`<div class="grp" style="color:rgba(255,255,255,.55);margin-top:0;text-transform:none;letter-spacing:0">${b}</div>`):`<button data-v="${v}" aria-pressed="${cur==v}" ${off?'disabled class="soon"':''}>${a}<small>${b}</small></button>`).join('');
+  P.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[key]=key==='mod'?+b.dataset.v:b.dataset.v;picked[key]=st[key];save();after()}}});
 const nextSetup=()=>{si++;showSlide()};
+let picked={};
 function launch(){
   if(st.who==='solo'&&(st.fmt==='lecture'||st.fmt==='discuss'))st.fmt='self';
   if(st.fmt==='self'||!st.fmt){openStage('explore');return}
   st.set=st.who==='solo'?'one':st.who;st.len=st.time=='3'?5:+st.time;save();openStage(st.fmt==='video'?'video':'present');
 }
 let pk={f:'all',q:''};
-const pickStep=()=>({html:`<div class="lbl">Step 1 of 4</div><h2 style="font-size:clamp(28px,4.6vw,56px)">Which question are you curious about?</h2><input type="search" id="pk-q" class="pk-q" placeholder="Search: friends, Bible, evil, pray..." aria-label="Search questions"><div class="pk-f" id="pk-f"></div><div class="poll pk-list" id="pk-list"></div>`,init:()=>{
+const pickStep=()=>({html:`<div class="lbl">Step 1 of 2</div><h2 style="font-size:clamp(28px,4.6vw,56px)">Which question are you curious about?</h2><input type="search" id="pk-q" class="pk-q" placeholder="Search: friends, Bible, evil, pray..." aria-label="Search questions"><div class="pk-f" id="pk-f"></div><div class="poll pk-list" id="pk-list"></div>`,init:()=>{
   const F=$('#pk-f'),L=$('#pk-list'),Q=$('#pk-q');Q.value=pk.q;
   const paint=()=>{
     F.innerHTML=[['all','All']].concat(SHELVES.map(x=>[x.k,x.name])).map(([k,n])=>`<button data-f="${k}" aria-pressed="${pk.f===k}">${n}</button>`).join('');
     const term=pk.q.trim().toLowerCase();
     const hit=m=>(pk.f==='all'||m.shelf===pk.f)&&(!term||(m.q+' '+m.c+' '+shelfOf(m.shelf).name).toLowerCase().includes(term));
-    const row=m=>`<button data-v="${m.id}" aria-pressed="${st.mod==m.id}" ${m.live?'':'disabled class="soon"'}>${m.q}<small>${m.live?'Ready now':'Coming soon'}</small></button>`;
+    const row=m=>`<button data-v="${m.id}" aria-pressed="${picked.mod==m.id}" ${m.live?'':'disabled class="soon"'}>${m.q}<small>${m.live?'Ready now':'Coming soon'}</small></button>`;
     let h='';
     if(pk.f==='all'&&!term){const live=MODS.filter(m=>m.live);h+=`<div class="grp">Ready now</div>`+live.map(row).join('');SHELF_ORDER().forEach(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k&&!m.live);if(ms.length)h+=`<div class="grp">${sh.name} · coming soon</div>`+ms.map(row).join('')})}
     else{const ms=MODS.filter(hit).sort((a,b)=>(b.live?1:0)-(a.live?1:0));h=ms.length?ms.map(row).join(''):`<p class="lead" style="grid-column:1/-1">Nothing yet for "${pk.q}". Try another word, or ask a leader.</p>`}
@@ -785,13 +797,11 @@ const pickStep=()=>({html:`<div class="lbl">Step 1 of 4</div><h2 style="font-siz
   paint();
   Q.oninput=()=>{pk.q=Q.value;paint()};
   F.onclick=e=>{const b=e.target.closest('button');if(b){pk.f=b.dataset.f;paint()}};
-  L.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.mod=+b.dataset.v;save();nextSetup()};
+  L.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.mod=+b.dataset.v;picked.mod=st.mod;save();nextSetup()};
 }});
 const SETUP=[
  pickStep(),
- askStep(2,"Who's going through it?",WHO,'who',()=>{if(st.who!=='solo'&&st.fmt==='self')st.fmt='discuss';if(st.who==='solo'&&(st.fmt==='lecture'||st.fmt==='discuss'))st.fmt='self';save();nextSetup()}),
- askStep(3,'How do you want to go through it?',FMTS,'fmt',nextSetup),
- askStep(4,'How much time do you have?',TIMES,'time',launch)
+ askStep(2,'How much time do you have?',()=>{st.who='solo';return TIMES()},'time',()=>{st.who='solo';st.fmt='self';save();launch()})
 ];
 function initTalk(){
   const qs=[...pick(M1[3].qs,30),M1[3].deeper];
@@ -803,7 +813,7 @@ function initRef(){
   T.oninput=()=>{store.set('ref',T.value);S.textContent='Saved on this device'};
 }
 function openStage(m,start){
-  mode=m;si=start||0;
+  mode=m;si=start||0;if(m==='setup')picked=start?{mod:st.mod}:{};
   const S=$('#stage');S.classList.add('on');S.classList.remove('shownotes');
   $('#s-notes').style.display=m==='present'?'':'none';
   $('#s-timerbox').style.display=m==='present'||m==='video'?'flex':'none';
@@ -811,7 +821,7 @@ function openStage(m,start){
   if(m==='explore'&&st.who!=='solo')slides.push(EXP.find(x=>x.id==='take'));
   if((m==='video'||m==='present')&&st.set!=='one')slides.push({take:1});
   if(m==='explore'&&location.hash!=='#explore-'+st.mod)history.replaceState(null,'','#explore-'+st.mod);
-  $('#s-label').textContent=m==='video'?`${MODS[0].q} · Video with pauses · ${LENS[st.len].name}`:m==='present'?`Topic 1 · ${LENS[st.len].name} · ${SETS[st.set].name}`:m==='setup'?'Your journey':`${MODS[0].q} · ${TIMES().find(t=>t[0]==st.time)[1]} · Self-paced`;
+  $('#s-label').textContent=m==='video'?`${MODS[0].q} · Video with pauses · ${LENS[st.len].name}`:m==='present'?`Topic 1 · ${LENS[st.len].name} · ${SETS[st.set].name}`:m==='setup'?'Pick a question':`${MODS[0].q} · ${TIMES().find(t=>t[0]==st.time)[1]} · Self-paced`;
   document.body.style.overflow='hidden';
   showSlide();
   $('#s-next').focus();
@@ -859,11 +869,13 @@ function paintTimer(){const m=Math.floor(tLeft/60),s=tLeft%60;const el=$('#s-tim
 function stopTimer(){clearInterval(tInt);tRun=0;tInt=0;if($('#s-play'))paintTimer()}
 function startTimer(){stopTimer();tRun=1;tInt=setInterval(()=>{if(tLeft>0)tLeft--;paintTimer();if(!tLeft){stopTimer();if(mode==='video'&&$('#stage').classList.contains('on')&&si<slides.length-1){si++;showSlide()}}},1000);paintTimer()}
 $('#s-play').addEventListener('click',()=>{if(tRun)stopTimer();else startTimer()});
-$('#s-next').addEventListener('click',()=>{if(si<slides.length-1){si++;showSlide()}else if(mode==='setup')launch();else{markDone(st.mod);closeStage();if(st.who==='solo'&&mode==='explore'){location.hash='me'}}});
+$('#s-next').addEventListener('click',()=>{if(si<slides.length-1){si++;showSlide()}else if(mode==='setup'){st.who='solo';st.fmt='self';save();launch()}else{markDone(st.mod);closeStage();if(st.who==='solo'&&mode==='explore'){location.hash='me'}}});
 $('#s-prev').addEventListener('click',()=>{if(si>0){si--;showSlide()}});
 $('#s-exit').addEventListener('click',closeStage);
 $('#s-notes').addEventListener('click',()=>$('#stage').classList.toggle('shownotes'));
-$('#present').addEventListener('click',()=>openStage('present'));
+function runLead(style){st.who=st.set;st.fmt=style==='video'?'video':st.set==='large'?'lecture':'discuss';save();store.set('lastLead',{mod:st.mod,set:st.set,len:st.len,style});openStage(style==='video'?'video':'present')}
+$('#present').addEventListener('click',()=>runLead('lead'));
+$('#present-v').addEventListener('click',()=>runLead('video'));
 document.addEventListener('keydown',e=>{
   if(!$('#stage').classList.contains('on'))return;
   if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
@@ -879,18 +891,18 @@ const IDEAS=[
  {side:'s',t:'Send answers to a mentor',d:'Opt-in: share your journey and answers with your mentor. Needs the optional profile and a small free backend.',where:'My journey'},
  {side:'s',t:'Live answer wall',d:'In groups, everyone types on their phone and answers show on the shared screen.',where:'Video with pauses, talk from the front, small group'},
  {side:'m',t:'Clip library',d:'Pick a testimony video to play in the session.',where:'Session plan and presenter'},
- {side:'m',t:'See sent answers',d:'Read what students chose to send, to follow up one-on-one.',where:'Mentor portal'}
+ {side:'m',t:'See sent answers',d:'Read what students chose to send, to follow up one-on-one.',where:'Lead a session'}
 ];
 const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Optional profile','Sign-in to sync across phones and share with a mentor needs a small free backend (recommended: Firebase free plan). Waiting on decisions: who can see what, and parent consent for under-18s.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
 function paintSitemap(){
   const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
   $('#sm-student').innerHTML=[
-    card('Homepage','<p>Kept simple on purpose: a welcome line, one <b>Try it · 3 min</b> button (straight into the ready question) and a small "see all the questions" link. Everything else lives in the top menu: Questions ('+SHELVES.length+' shelves, search), My journey, For mentors, Site map.</p>'),
-    card('1. Pick a big question',ul(SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k);return[`${sh.name}: ${ms.length} questions, ${ms.filter(m=>m.live).length} ready`]}))+'<p>Shows all '+MODS.length+' with search and shelf filters; ready ones first, coming soon dimmed. Full list below.</p>'),
-    card("2. Who's going through it?",ul(WHO.map(w=>[w[1]]))),
-    card('3. How?',ul(FMTS().map(f=>[f[1]+(f[0]==='lecture'||f[0]==='discuss'?' (groups)':'')]))),
-    card('4. How much time?',ul([['3 minutes alone, 5 in a group'],['15 minutes'],['30 minutes']]))
+    card('Homepage','<p>Kept simple on purpose: a welcome line, one <b>Try it · 3 min</b> button (straight into the ready question) and a small "see all the questions" link.</p>'),
+    card('1. Pick a question',ul(SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k);return[`${sh.name}: ${ms.length}, ${ms.filter(m=>m.live).length} ready`]}))+'<p>Search and shelf filters. Ready ones first, the rest dimmed.</p>'),
+    card('2. How much time?',ul([['3 minutes'],['15 minutes'],['30 minutes']])),
+    card('Go, on your own phone','<p>Self-paced, one idea per screen, with typing boxes for reflection. Students never pick group size or style; that is the leader\'s job.</p>'),
+    card('Finish → My journey','<p>Progress, saved answers, badges, a check-in, and suggestions that point only to ready questions.</p>')
   ].join('');
   $('#sm-modes').innerHTML=[
     card('Self-paced','<p>One idea per screen on your own phone: reel, life in weeks, poll, two options, reflection box. 30 minutes adds go-deeper writing.</p>'),
@@ -903,11 +915,11 @@ function paintSitemap(){
   ].join('');
   $('#sm-shelves').innerHTML=SHELVES.map(sh=>`<div class="c"><b>${sh.name}</b><p>${sh.d}</p>${ul(MODS.filter(m=>m.shelf===sh.k).map(m=>[`<span${m.live?'':' class="soon"'}>${m.q}${m.live?'':' (coming soon)'}</span>`+(m.refs||m.src?`<br><small style="opacity:.75">Source: ${[m.refs,m.src&&!(m.refs||'').includes('apologeticsqna')?'apologeticsqna.com':''].filter(Boolean).join('; ')}</small>`:''),false]))}</div>`).join('');
   $('#sm-mentor').innerHTML=[
-    card('Mentor portal','<p>Linked in the top bar. Students never need it. Includes mentor notes.</p>'),
-    card('Pick a topic','<p>Same questions, numbered, each tagged with its shelf and topic (big story ones show their C101 chapter).</p>'+ul(MODS.filter(m=>m.live).map(m=>[`Ready: ${m.id}. ${m.q}`]))),
-    card('Setting × time grid',`<p>${Object.keys(SETS).length} settings × ${Object.keys(LENS).length} lengths = ${Object.keys(SETS).length*Object.keys(LENS).length} plans.</p>`+ul(Object.values(SETS).map(v=>[v.name]))),
-    card('Session plan','<p>Timed steps, notes for the setting, script, verses and a copy-guide button.</p>'),
-    card('Presenter','<p>Full screen, a timer for each step, leader notes.</p>')
+    card('Lead (top menu)','<p>One place for leaders. Shows "Last time you led… Run it again" so a weekly group is two taps. Planning-team links (site map, compare flows) live here, not in student view.</p>'),
+    card('1. Pick a topic','<p>Only ready topics are listed; the rest are counted as coming soon.</p>'+ul(MODS.filter(m=>m.live).map(m=>[`Topic ${m.id}. ${m.q}`]))),
+    card('2. Group size × length',`<p>${Object.keys(SETS).length} sizes × ${Object.keys(LENS).length} lengths = ${Object.keys(SETS).length*Object.keys(LENS).length} plans, one tap.</p>`+ul(Object.values(SETS).map(v=>[v.name]))),
+    card('3. Plan','<p>Timed steps, notes for that group size, script, verses, video placeholders, copy-guide button.</p>'),
+    card('4. Run it','<p><b>Run it</b>: you lead on the shared screen (big group = talk from the front, smaller = discussion). Or <b>Run as video with pauses</b>. Groups end on a 1-minute spoken takeaway, no phones.</p>')
   ].join('');
   const idea=i=>`<div class="c"><b>Idea: ${i.t}</b><p>${i.d}</p><small>Fits at: ${i.where}</small></div>`;
   $('#sm-ideas-s').innerHTML=IDEAS.filter(i=>i.side==='s').map(idea).join('');
@@ -972,7 +984,7 @@ function suggestions(){
   const l=LOG(),stg=store.get('stage',null),bar=store.get('bar',[]),score={};
   bar.forEach(k=>{const b=BARRIERS.find(x=>x[0]===k);b&&b[2].forEach((id,i)=>score[id]=(score[id]||0)+3-i)});
   (STAGE_PICKS[stg]||STAGE_PICKS.curious).forEach((id,i)=>score[id]=(score[id]||0)+2-i*0.3);
-  return MODS.filter(m=>score[m.id]&&!l.done[m.id]).sort((a,b)=>(b.live?10:0)+score[b.id]-((a.live?10:0)+score[a.id])).slice(0,4);
+  return MODS.filter(m=>(score[m.id]||m.live)&&!l.done[m.id]).sort((a,b)=>(b.live?10:0)+score[b.id]-((a.live?10:0)+score[a.id])).slice(0,4);
 }
 function paintMe(){
   const l=LOG(),n=Object.keys(l.done).length,words=WORDS.filter(w=>store.get(w[0],'')).length+l.take.length;
@@ -980,8 +992,8 @@ function paintMe(){
   const stg=store.get('stage',null),bar=store.get('bar',[]);
   $('#me-stage').innerHTML=STAGES.map(([k,a,b])=>`<button data-stage="${k}" aria-pressed="${stg===k}">${a}<small>${b}</small></button>`).join('');
   $('#me-bar').innerHTML=BARRIERS.map(([k,a])=>`<button data-bar="${k}" aria-pressed="${bar.includes(k)}">${a}</button>`).join('');
-  const sg=suggestions();
-  $('#me-sugg').innerHTML=sg.length?sg.map(m=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">?</span><h3>${m.q}<small class="ch">${shelfOf(m.shelf).name}</small></h3><span class="tag">${m.live?'Explore':'Coming soon'}</span></div>`).join(''):'<p style="color:var(--muted)">Check in above and we\'ll suggest what to explore next.</p>';
+  const all=suggestions(),sg=all.filter(m=>m.live),soon=all.filter(m=>!m.live).slice(0,3);
+  $('#me-sugg').innerHTML=(sg.length?sg.map(m=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">?</span><h3>${m.q}<small class="ch">${shelfOf(m.shelf).name}</small></h3><span class="tag">${m.live?'Explore':'Coming soon'}</span></div>`).join(''):`<p style="color:var(--muted)">${l.visits.length&&Object.keys(l.done).length?'You\'ve done everything that\'s ready. Nice!':'Check in above and we\'ll suggest what to explore next.'}</p>`)+(soon.length?`<p style="color:var(--muted);font-size:14px;margin-top:10px">Coming soon for you: ${soon.map(m=>m.q).join(' · ')}</p>`:'');
   $('#me-badges').innerHTML=BADGES.map(([t,d,f])=>`<div class="${f(l)?'on':''}"><b>${t}</b>${d}</div>`).join('');
   $('#me-tmod').innerHTML=MODS.filter(m=>m.live||l.done[m.id]).map(m=>`<option value="${m.id}">${m.q}</option>`).join('');
   const ws=[...WORDS.filter(w=>store.get(w[0],'')).map(w=>({h:w[1],t:store.get(w[0],''),q:(MODS.find(m=>m.id==w[2])||{}).q})),...l.take.slice().reverse().map(x=>({h:'Takeaway · '+x.d,t:x.t,q:(MODS.find(m=>m.id==x.mod)||{}).q}))];
