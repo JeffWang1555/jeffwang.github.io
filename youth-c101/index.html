@@ -106,12 +106,19 @@ nav .links a{padding:12px 4px}
 .tile:hover{border-color:var(--sage)}
 .tile[aria-expanded=true]{border-color:var(--teal);background:var(--soft)}
 .path.feat{margin-top:22px}
+.seeall{margin:14px 0 0;font:700 15px/1.2 'Roboto Condensed',sans-serif}.seeall a{color:var(--teal)}
 .shelf-open .path{margin-top:14px}
 @media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile span{display:none}.path .mod{gap:12px;padding:12px 14px}.path .mod h3{font-size:16px}.path .mod .tag{font-size:10px;padding:5px 8px}}
 .shelf{margin-top:34px}.shelf-h{font:700 22px/1.2 Poppins,sans-serif;text-transform:uppercase;color:var(--teal);margin:0}.shelf-d{color:var(--muted);margin:6px 0 0;max-width:60ch}
 .path .mod h3 .ch{display:block;font:400 14px/1.35 Roboto,sans-serif;text-transform:none;color:var(--muted);margin-top:4px}
 .path .mod .ext{flex:none;font:700 13px/1 'Roboto Condensed',sans-serif;color:var(--teal);text-decoration:underline;white-space:nowrap}
 .poll .grp{grid-column:1/-1;font:700 13px/1 'Roboto Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel);margin-top:8px}
+.pk-q{width:100%;max-width:560px;margin-top:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;font:500 16px/1.2 Roboto,sans-serif;padding:12px 18px}
+.pk-q::placeholder{color:rgba(255,255,255,.55)}.pk-q:focus{outline:none;border-color:var(--yel)}
+.pk-f{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pk-f button{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 12px;font:500 14px/1 Roboto,sans-serif;text-transform:none;cursor:pointer}
+.pk-f button[aria-pressed=true]{background:var(--yel);color:var(--teal);border-color:var(--yel)}
+.pk-list button.soon{opacity:.55}
 .poll button.soon{min-height:0;padding:8px 14px;font-size:15px}
 .path{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;max-width:720px}
 .path .mod{flex-direction:row;align-items:center;gap:16px;padding:14px 18px;border-radius:16px}
@@ -564,10 +571,11 @@ function paintMods(){
   const feat=MODS.filter(m=>m.live);
   $('#mods').innerHTML=`<div class="path feat">${feat.map(m=>modRow(shelfOf(m.shelf),m,0)).join('')}</div>
   <div class="tiles">${SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k),r=ms.filter(m=>m.live).length;return `<button class="tile" data-shelf="${sh.k}" aria-expanded="${openShelf===sh.k}"><b>${sh.name}</b><span>${sh.d}</span><small>${ms.length} ${sh.ordered?'steps':'questions'}${r?` · ${r} ready`:''}</small></button>`}).join('')}</div>
+  <p class="seeall"><a href="#" id="see-all">See all ${MODS.length} questions, or search ›</a></p>
   ${openShelf?(()=>{const sh=shelfOf(openShelf);return `<div class="shelf-open"><div class="path">${MODS.filter(m=>m.shelf===sh.k).map((m,mi)=>modRow(sh,m,mi)).join('')}</div></div>`})():''}`;
 }
 paintMods();
-$('#mods').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;openShelf=openShelf===t.dataset.shelf?null:t.dataset.shelf;paintMods();if(openShelf)$('.shelf-open').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('#mods').addEventListener('click',e=>{if(e.target.id==='see-all'){e.preventDefault();pk={f:'all',q:''};openStage('setup');return}const t=e.target.closest('.tile');if(!t)return;openShelf=openShelf===t.dataset.shelf?null:t.dataset.shelf;paintMods();if(openShelf)$('.shelf-open').scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('#how').innerHTML=HOW.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
 
 $('#start').addEventListener('click',()=>{Object.assign(st,{mod:(MODS.find(m=>m.live)||MODS[0]).id,who:'solo',fmt:'self',time:'3'});save();launch()});
@@ -709,8 +717,26 @@ function launch(){
   if(st.fmt==='self'||!st.fmt){openStage('explore');return}
   st.set=st.who==='solo'?'one':st.who;st.len=st.time=='3'?5:+st.time;save();openStage(st.fmt==='video'?'video':'present');
 }
+let pk={f:'all',q:''};
+const pickStep=()=>({html:`<div class="lbl">Step 1 of 4</div><h2 style="font-size:clamp(28px,4.6vw,56px)">Which question are you curious about?</h2><input type="search" id="pk-q" class="pk-q" placeholder="Search: friends, Bible, evil, pray..." aria-label="Search questions"><div class="pk-f" id="pk-f"></div><div class="poll pk-list" id="pk-list"></div>`,init:()=>{
+  const F=$('#pk-f'),L=$('#pk-list'),Q=$('#pk-q');Q.value=pk.q;
+  const paint=()=>{
+    F.innerHTML=[['all','All']].concat(SHELVES.map(x=>[x.k,x.name])).map(([k,n])=>`<button data-f="${k}" aria-pressed="${pk.f===k}">${n}</button>`).join('');
+    const term=pk.q.trim().toLowerCase();
+    const hit=m=>(pk.f==='all'||m.shelf===pk.f)&&(!term||(m.q+' '+m.c+' '+shelfOf(m.shelf).name).toLowerCase().includes(term));
+    const row=m=>`<button data-v="${m.id}" aria-pressed="${st.mod==m.id}" ${m.live?'':'disabled class="soon"'}>${m.q}<small>${m.live?'Ready now':'Coming soon'}</small></button>`;
+    let h='';
+    if(pk.f==='all'&&!term){const live=MODS.filter(m=>m.live);h+=`<div class="grp">Ready now</div>`+live.map(row).join('');SHELF_ORDER().forEach(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k&&!m.live);if(ms.length)h+=`<div class="grp">${sh.name} · coming soon</div>`+ms.map(row).join('')})}
+    else{const ms=MODS.filter(hit).sort((a,b)=>(b.live?1:0)-(a.live?1:0));h=ms.length?ms.map(row).join(''):`<p class="lead" style="grid-column:1/-1">Nothing yet for "${pk.q}". Try another word, or ask a leader.</p>`}
+    L.innerHTML=h;
+  };
+  paint();
+  Q.oninput=()=>{pk.q=Q.value;paint()};
+  F.onclick=e=>{const b=e.target.closest('button');if(b){pk.f=b.dataset.f;paint()}};
+  L.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.mod=+b.dataset.v;save();nextSetup()};
+}});
 const SETUP=[
- askStep(1,'Which question are you curious about?',()=>SHELF_ORDER().flatMap(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k),live=ms.filter(m=>m.live),soon=ms.filter(m=>!m.live).slice(0,live.length?1:2);return[[null,sh.name],...live.map(m=>[m.id,m.q,'Ready']),...soon.map(m=>[m.id,m.q,'Coming soon',true]),...(ms.length>live.length+soon.length?[[null,'',`+${ms.length-live.length-soon.length} more coming`]]:[])]}),'mod',nextSetup),
+ pickStep(),
  askStep(2,"Who's going through it?",WHO,'who',()=>{if(st.who!=='solo'&&st.fmt==='self')st.fmt='discuss';if(st.who==='solo'&&(st.fmt==='lecture'||st.fmt==='discuss'))st.fmt='self';save();nextSetup()}),
  askStep(3,'How do you want to go through it?',FMTS,'fmt',nextSetup),
  askStep(4,'How much time do you have?',TIMES,'time',launch)
@@ -806,7 +832,7 @@ function paintSitemap(){
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
   $('#sm-student').innerHTML=[
     card('Homepage','<p>A warm welcome and one button: <b>Try it · 3 min</b> drops straight into the ready question on your phone. "Choose your own way" opens the 4 taps. Below: the ready question, then '+SHELVES.length+' shelf tiles ('+SHELVES.map(x=>x.name).join(', ')+') that open their lists.</p>'),
-    card('1. Pick a big question',ul(SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k);return[`${sh.name}: ${ms.length} questions, ${ms.filter(m=>m.live).length} ready`]}))+'<p>Full list below.</p>'),
+    card('1. Pick a big question',ul(SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k);return[`${sh.name}: ${ms.length} questions, ${ms.filter(m=>m.live).length} ready`]}))+'<p>Shows all '+MODS.length+' with search and shelf filters; ready ones first, coming soon dimmed. Full list below.</p>'),
     card("2. Who's going through it?",ul(WHO.map(w=>[w[1]]))),
     card('3. How?',ul(FMTS().map(f=>[f[1]+(f[0]==='lecture'||f[0]==='discuss'?' (groups)':'')]))),
     card('4. How much time?',ul([['3 minutes alone, 5 in a group'],['15 minutes'],['30 minutes']]))
