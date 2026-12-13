@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Youth C101</title>
-<meta name="claude:search" content="A youth site about life's big questions for high school students. Students tap Start, then pick a question, who they're with, how they want to go through it (self-paced, video with discussion pauses, a talk from the front, or small group discussion) and how much time they have, with an interactive life-in-weeks hook, polls and reflection prompts. A separate mentor portal gives leaders timed session plans at 30, 15 or 5 minutes for large group, two-on-one or one-on-one settings, plus a full-screen presenter. Deep teal night-sky illustrations with yellow headline type, in the style of an interactive course site.">
+<meta name="claude:search" content="A youth site about life's big questions for high school students. Students tap Start, then pick a big question in their own words (like what the purpose of their life is, or whether the Bible is real), who they're with, how they want to go through it (self-paced, video with discussion pauses, a talk from the front, or small group discussion) and how much time they have, with an interactive life-in-weeks hook, polls and reflection prompts. A separate mentor portal gives leaders timed session plans at 30, 15 or 5 minutes for large group, two-on-one or one-on-one settings, plus a full-screen presenter. Deep teal night-sky illustrations with yellow headline type, in the style of an interactive course site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -274,8 +274,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="band" id="modules">
     <div class="wrap">
       <div class="lbl">The journey</div>
-      <h2>Start anywhere</h2>
-      <p style="max-width:60ch;margin-top:12px;color:var(--muted)">Six big questions, and each one stands on its own. Pick whichever you're curious about, in any order. Doubts are welcome. New ones drop as they're ready.</p>
+      <h2>Pick a question</h2>
+      <p style="max-width:60ch;margin-top:12px;color:var(--muted)">Each one stands on its own. Pick whichever you're curious about, in any order. Doubts are welcome. New ones drop as they're ready.</p>
       <div class="path" id="mods"></div>
     </div>
   </section>
@@ -364,12 +364,12 @@ const LENS={30:{name:'30 min',sub:'Class style'},15:{name:'15 min',sub:'Small gr
 const SETS={large:{name:'Large group',sub:'Fridays, Monthlies, AMP'},small:{name:'Small group',sub:'4 to 8 students'},two:{name:'Two-on-one',sub:'One staff, two students'},one:{name:'One-on-one',sub:'You and one student'}};
 const KINDS={warm:{name:'Warm-up',c:'#D3DFD7'},watch:{name:'Watch',c:'#F8C81E'},think:{name:'Think',c:'#9BC7B4'},talk:{name:'Talk',c:'#679B88'},step:{name:'Take a step',c:'#C9BC86'}};
 const MODS=[
- {id:1,q:'What is life?',c:'Life',live:true,blurb:"Who am I, and what am I here for? The big idea: you're not an accident. You were made on purpose, by Someone, for something."},
- {id:2,q:'What went wrong?',c:'Sin · Our problem'},
- {id:3,q:'Who is Jesus?',c:'Revelation'},
- {id:4,q:'Why the cross?',c:'Cross · Resurrection'},
- {id:5,q:'What now?',c:'Response'},
- {id:6,q:'Is there more?',c:'New life'}
+ {id:1,q:'What is the purpose of my life?',c:'Life',live:true,blurb:"Who am I, and what am I here for? The big idea: you're not an accident. You were made on purpose, by Someone, for something."},
+ {id:2,q:'Why does life feel so broken?',c:'Sin · Our problem'},
+ {id:3,q:'Is the Bible real?',c:'Revelation'},
+ {id:4,q:'Who was Jesus, really?',c:'Revelation · Jesus'},
+ {id:5,q:'Why did Jesus have to die?',c:'Cross · Resurrection'},
+ {id:6,q:'What would following Jesus change?',c:'Response · New life'}
 ];
 const HOW=[['Watch','A short hook about your own life. No lectures.'],['Think','One honest question, just for you.'],['Talk','Bring it to friends or a mentor. Say what you really think.'],['Take a step','One small thing to try this week.']];
 
@@ -404,7 +404,7 @@ const M1=[
   qs:{30:['Finish the sentence: "I feel most like I matter when..."','This week: notice one moment you feel "made for this" and one where you feel like "a machine on repeat." Text them to your leader, or bring them whenever you\'re back.'],
       15:['Finish the sentence: "I feel most like I matter when..."','This week: notice one "made for this" moment and one "machine on repeat" moment.'],
       5:['"We\'re digging into that question at our next session. Come check it out."','One-on-one: "Want to grab boba and talk about it?"']},
-  next:'Another question to explore, anytime: What went wrong? If we were made good, why does life feel so broken?',
+  next:'Another question to explore, anytime: Why does life feel so broken?',
   notes:{large:'Play quiet music. Optional reflection cards.',small:'Give a minute of quiet before anyone shares.',two:'Set the next time to meet before you leave.',one:'Ask if they want to keep going, and set a time.'}}
 ];
 
@@ -430,7 +430,7 @@ function paintMentor(){
 }
 $('#m-mod').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;st.mod=+b.dataset.v;save();paintMentor()});
 $('#m-grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;st.set=b.dataset.set;st.len=+b.dataset.len;save();location.hash='lead-'+st.mod});
-$('#mods').innerHTML=MODS.map(m=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">?</span><h3>${m.q}</h3><span class="tag">${m.live?'Start':'Coming soon'}</span></div>`).join('');
+$('#mods').innerHTML=MODS.map(m=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">?</span><h3>${m.q}</h3><span class="tag">${m.live?'Explore':'Coming soon'}</span></div>`).join('');
 $('#how').innerHTML=HOW.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
 
 $('#start').addEventListener('click',()=>openStage('setup'));
@@ -493,7 +493,7 @@ $('#l-len').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)
 $('#l-set').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.set=b.dataset.v;save();renderLead()}});
 $('#copy').addEventListener('click',async e=>{
   const ss=stepsFor(st.len);let t=0;
-  const txt=`Youth C101 · Module 1: What is life?\n${LENS[st.len].name} · ${SETS[st.set].name}\n\n`+ss.map(s=>{const f=t;t+=s.mins[st.len];const tmp=document.createElement('div');tmp.innerHTML=stepBody(s,st.len);return `${f}–${t} min · ${KINDS[s.k].name}: ${tt(s,st.len)}\n${tmp.innerText.trim()}\nLeader note: ${s.notes[st.set]}`}).join('\n\n');
+  const txt=`Youth C101 · Module 1: What is the purpose of my life?\n${LENS[st.len].name} · ${SETS[st.set].name}\n\n`+ss.map(s=>{const f=t;t+=s.mins[st.len];const tmp=document.createElement('div');tmp.innerHTML=stepBody(s,st.len);return `${f}–${t} min · ${KINDS[s.k].name}: ${tt(s,st.len)}\n${tmp.innerText.trim()}\nLeader note: ${s.notes[st.set]}`}).join('\n\n');
   try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked'}
   setTimeout(()=>e.target.textContent='Copy guide',1800);
 });
@@ -517,7 +517,7 @@ function presentSlides(){
 }
 const V=(v,c)=>`<div class="verse" style="font-size:22px">${v}<cite style="color:#b9cfc6">${c}</cite></div>`;
 const EXP=[
- {id:'title',q:1,sky:false,html:`<div class="outline">Module 1</div><h2>What is life?</h2><p class="lead">Who am I, and what am I here for? Take ten minutes. No one is grading this.</p>`},
+ {id:'title',q:1,sky:false,html:`<div class="outline">Big question</div><h2 style="font-size:clamp(34px,6vw,72px)">What is the purpose of my life?</h2><p class="lead">Who am I, and what am I here for? Take your time. No one is grading this.</p>`},
  {id:'reel',q:1,sky:true,html:`<div class="lbl">Watch</div><h2 style="font-size:clamp(28px,4vw,48px)">Start here</h2>${reelCard()}<p class="lead" style="margin-top:16px">Watch it, then come back and tap Next.</p>`},
  {id:'weeks',sky:true,html:`<div class="lbl">Think</div><h2 style="font-size:clamp(28px,4vw,48px)">Your life in weeks</h2><div class="weeks" id="x-weeks"></div><div class="lines" id="x-lines"></div>`,init:()=>hookWidget('#x-weeks','#x-lines','age-x')},
  {id:'small',sky:false,html:`<div class="lbl">Think</div><p class="lead">Most days we ask small questions. What's for lunch? Did I finish the essay? Who viewed my story?</p><p class="lead">But at 2 a.m., the big ones show up.</p><h2>Who am I?</h2>`},
@@ -530,7 +530,7 @@ const EXP=[
  {id:'deep1',d:1,sky:true,html:`<div class="lbl">Go deeper</div><h2 style="font-size:clamp(26px,4vw,48px)">What's a big question you've thought about at 2 a.m.?</h2><textarea id="x-d1" aria-label="Your answer"></textarea><div class="saved" id="x-d1s"></div>`,init:()=>initText('x-d1','d1')},
  {id:'deep2',d:1,sky:false,html:`<div class="lbl">Go deeper</div><h2 style="font-size:clamp(26px,4vw,48px)">If you really were made on purpose, what would change about how you see yourself this week?</h2><textarea id="x-d2" aria-label="Your answer"></textarea><div class="saved" id="x-d2s"></div>`,init:()=>initText('x-d2','d2')},
  {id:'talk',sky:true,html:`<div class="lbl">Talk it through</div><h2 style="font-size:clamp(28px,4.5vw,56px)">Ask someone</h2><p class="lead">Pick one and ask a friend, a sibling or a leader. Then really listen to their answer.</p><ul class="qs" id="x-talk"></ul><div style="margin-top:16px"><button class="btn" id="x-copy">Copy these questions</button></div>`,init:initTalk},
- {id:'step',q:1,sky:false,html:`<div class="lbl">Take a step</div><h2>This week</h2><div class="choose"><div class="card"><div class="lbl">Notice</div><p>One moment you feel "made for this," and one where you feel like "a machine on repeat."</p></div><div class="card"><div class="lbl">Share</div><p>Text them to the friend or leader who sent you this.</p></div><div class="card"><div class="lbl">Explore another</div><p>Every question stands on its own. Try "What went wrong?" whenever you're curious.</p></div></div>`}
+ {id:'step',q:1,sky:false,html:`<div class="lbl">Take a step</div><h2>This week</h2><div class="choose"><div class="card"><div class="lbl">Notice</div><p>One moment you feel "made for this," and one where you feel like "a machine on repeat."</p></div><div class="card"><div class="lbl">Share</div><p>Text them to the friend or leader who sent you this.</p></div><div class="card"><div class="lbl">Explore another</div><p>Every question stands on its own. Try "Why does life feel so broken?" whenever you're curious.</p></div></div>`}
 ];
 function hookWidget(wsel,lsel,id){
   const lines=['If you live to 80, you get about <em>4,160 weeks</em>.','','Most of the rest are already spoken for: school, sleep, screens.','So what is the whole thing <em>for</em>?'];
@@ -591,7 +591,7 @@ function openStage(m,start){
   $('#s-timerbox').style.display=m==='present'||m==='video'?'flex':'none';
   slides=m==='video'?videoSlides():m==='present'?presentSlides():m==='setup'?SETUP:PLANS[st.time].split(' ').map(id=>EXP.find(x=>x.id===id));
   if(m==='explore'&&location.hash!=='#explore-'+st.mod)history.replaceState(null,'','#explore-'+st.mod);
-  $('#s-label').textContent=m==='video'?`Module 1 · Video with pauses · ${LENS[st.len].name}`:m==='present'?`Module 1 · ${LENS[st.len].name} · ${SETS[st.set].name}`:m==='setup'?'Your journey':`Module 1 · ${TIMES().find(t=>t[0]==st.time)[1]} · Self-paced`;
+  $('#s-label').textContent=m==='video'?`${MODS[0].q} · Video with pauses · ${LENS[st.len].name}`:m==='present'?`Module 1 · ${LENS[st.len].name} · ${SETS[st.set].name}`:m==='setup'?'Your journey':`${MODS[0].q} · ${TIMES().find(t=>t[0]==st.time)[1]} · Self-paced`;
   document.body.style.overflow='hidden';
   showSlide();
   $('#s-next').focus();
