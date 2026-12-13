@@ -95,6 +95,19 @@ nav .links a{padding:12px 4px}
 .rec{background:var(--soft);border-left:6px solid var(--yel);border-radius:12px;padding:14px 18px;max-width:760px;font-size:16px}
 .rec b{display:block;margin-bottom:4px}
 @media(max-width:640px){.phone{border-width:0;border-radius:18px;height:auto;max-height:none}}
+.promise{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
+.promise li{font:700 13px/1 'Roboto Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#dbe7e1;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 12px}
+.promise li::before{content:'\2713';color:var(--yel);margin-right:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;max-width:980px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;text-transform:none;font:400 14px/1.35 Roboto,sans-serif}
+.tile b{font:700 17px/1.15 Poppins,sans-serif;text-transform:uppercase;color:var(--teal)}
+.tile span{color:var(--muted)}
+.tile small{margin-top:auto;font:700 12px/1 'Roboto Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sage)}
+.tile:hover{border-color:var(--sage)}
+.tile[aria-expanded=true]{border-color:var(--teal);background:var(--soft)}
+.path.feat{margin-top:22px}
+.shelf-open .path{margin-top:14px}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile span{display:none}.path .mod{gap:12px;padding:12px 14px}.path .mod h3{font-size:16px}.path .mod .tag{font-size:10px;padding:5px 8px}}
 .shelf{margin-top:34px}.shelf-h{font:700 22px/1.2 Poppins,sans-serif;text-transform:uppercase;color:var(--teal);margin:0}.shelf-d{color:var(--muted);margin:6px 0 0;max-width:60ch}
 .path .mod h3 .ch{display:block;font:400 14px/1.35 Roboto,sans-serif;text-transform:none;color:var(--muted);margin-top:4px}
 .path .mod .ext{flex:none;font:700 13px/1 'Roboto Condensed',sans-serif;color:var(--teal);text-decoration:underline;white-space:nowrap}
@@ -311,10 +324,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </svg>
     <div class="wrap in">
       <div>
-        <div class="outline">Welcome to</div>
-        <h1>Who am I? <span>What am I here for?</span></h1>
-        <p class="lead">No church background needed. Just honest questions, one screen at a time.</p>
-        <div class="cta"><button class="btn big" id="start">Start</button></div>
+        <div class="outline">Hey, glad you're here</div>
+        <h1>Big questions. <span>Zero pressure.</span></h1>
+        <p class="lead">Who am I? What am I here for? Does any of it matter? No church background needed and no right answers. Try one question on your phone and see what you think.</p>
+        <div class="cta"><button class="btn big" id="start">Try it · 3 min</button><a href="#" id="start-own">or choose your own way ›</a></div>
+        <ul class="promise"><li>Free</li><li>No sign-up</li><li>Doubts welcome</li><li>What you type stays on your phone</li></ul>
       </div>
     </div>
   </section>
@@ -322,8 +336,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="band" id="modules">
     <div class="wrap">
       <div class="lbl">The journey</div>
-      <h2>Pick a question</h2>
-      <p style="max-width:60ch;margin-top:12px;color:var(--muted)">Three shelves: real life, the big story, and hard questions. Each one stands on its own, so start anywhere, in any order. New ones drop as they're ready.</p>
+      <h2>Or pick a question</h2>
+      <p style="max-width:60ch;margin-top:12px;color:var(--muted)">Curious about something else? Open a shelf. Every question stands on its own, so jump in anywhere, anytime, and bring a friend.</p>
       <div id="mods"></div>
     </div>
   </section>
@@ -544,10 +558,20 @@ function paintMentor(){
 }
 $('#m-mod').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;st.mod=+b.dataset.v;save();paintMentor()});
 $('#m-grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;st.set=b.dataset.set;st.len=+b.dataset.len;save();location.hash='lead-'+st.mod});
-$('#mods').innerHTML=SHELF_ORDER().map(sh=>`<div class="shelf"><h3 class="shelf-h">${sh.name}</h3><p class="shelf-d">${sh.d}</p><div class="path">${MODS.filter(m=>m.shelf===sh.k).map((m,mi)=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">${sh.ordered?mi+1:'?'}</span><h3>${m.q}${m.ch?`<small class="ch">Challenge: ${m.ch}</small>`:''}</h3>${!m.live&&m.src?`<a class="ext" href="${AQ+m.src}" target="_blank" rel="noopener">Long answer ↗</a>`:''}<span class="tag">${m.live?'Explore':'Coming soon'}</span></div>`).join('')}</div></div>`).join('');
+const modRow=(sh,m,mi)=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">${sh.ordered?mi+1:'?'}</span><h3>${m.q}${m.ch?`<small class="ch">Challenge: ${m.ch}</small>`:''}${!m.live&&m.src?`<small class="ch"><a class="ext" href="${AQ+m.src}" target="_blank" rel="noopener">Read the long answer ↗</a></small>`:''}</h3><span class="tag">${m.live?'Explore':'Coming soon'}</span></div>`;
+let openShelf=null;
+function paintMods(){
+  const feat=MODS.filter(m=>m.live);
+  $('#mods').innerHTML=`<div class="path feat">${feat.map(m=>modRow(shelfOf(m.shelf),m,0)).join('')}</div>
+  <div class="tiles">${SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k),r=ms.filter(m=>m.live).length;return `<button class="tile" data-shelf="${sh.k}" aria-expanded="${openShelf===sh.k}"><b>${sh.name}</b><span>${sh.d}</span><small>${ms.length} ${sh.ordered?'steps':'questions'}${r?` · ${r} ready`:''}</small></button>`}).join('')}</div>
+  ${openShelf?(()=>{const sh=shelfOf(openShelf);return `<div class="shelf-open"><div class="path">${MODS.filter(m=>m.shelf===sh.k).map((m,mi)=>modRow(sh,m,mi)).join('')}</div></div>`})():''}`;
+}
+paintMods();
+$('#mods').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;openShelf=openShelf===t.dataset.shelf?null:t.dataset.shelf;paintMods();if(openShelf)$('.shelf-open').scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('#how').innerHTML=HOW.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
 
-$('#start').addEventListener('click',()=>openStage('setup'));
+$('#start').addEventListener('click',()=>{Object.assign(st,{mod:(MODS.find(m=>m.live)||MODS[0]).id,who:'solo',fmt:'self',time:'3'});save();launch()});
+$('#start-own').addEventListener('click',e=>{e.preventDefault();openStage('setup')});
 $('#mods').addEventListener('click',e=>{const c=e.target.closest('.mod.live');if(c){st.mod=+c.dataset.id;save();openStage('setup',1)}});
 $('#mods').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.mod.live');if(c){st.mod=+c.dataset.id;save();openStage('setup',1)}}});
 
@@ -781,7 +805,7 @@ function paintSitemap(){
   const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
   $('#sm-student').innerHTML=[
-    card('Homepage','<p>One Start button. Below it, three shelves of questions, in no set order: '+SHELVES.map(x=>x.name).join(', ')+'.</p>'),
+    card('Homepage','<p>A warm welcome and one button: <b>Try it · 3 min</b> drops straight into the ready question on your phone. "Choose your own way" opens the 4 taps. Below: the ready question, then '+SHELVES.length+' shelf tiles ('+SHELVES.map(x=>x.name).join(', ')+') that open their lists.</p>'),
     card('1. Pick a big question',ul(SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k);return[`${sh.name}: ${ms.length} questions, ${ms.filter(m=>m.live).length} ready`]}))+'<p>Full list below.</p>'),
     card("2. Who's going through it?",ul(WHO.map(w=>[w[1]]))),
     card('3. How?',ul(FMTS().map(f=>[f[1]+(f[0]==='lecture'||f[0]==='discuss'?' (groups)':'')]))),
