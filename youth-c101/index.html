@@ -98,6 +98,22 @@ nav .links a{padding:12px 4px}
 .promise{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
 .promise li{font:700 13px/1 'Roboto Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#dbe7e1;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 12px}
 .promise li::before{content:'\2713';color:var(--yel);margin-right:6px}
+.me-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.me-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px;min-width:120px}
+.me-stats b{display:block;font:800 30px/1 Poppins,sans-serif;color:var(--yel)}.me-stats span{font:700 12px/1.2 'Roboto Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#dbe7e1}
+.me-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+@media(max-width:860px){.me-grid{grid-template-columns:1fr}}
+.me-chips{display:flex;flex-wrap:wrap;gap:8px}
+.me-chips button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font:500 14px/1.2 Roboto,sans-serif;text-transform:none;cursor:pointer;text-align:left}
+.me-chips button small{display:block;font-size:12px;color:var(--muted)}
+.me-chips button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}.me-chips button[aria-pressed=true] small{color:#cfe0d8}
+.me-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.me-badges div{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.me-badges div b{display:block;font:700 14px/1.2 Poppins,sans-serif;text-transform:uppercase;color:var(--muted)}
+.me-badges div.on{border-color:var(--yel);background:light-dark(#fff8dc,#2b2a17);color:var(--ink)}.me-badges div.on b{color:var(--teal)}
+.me-badges div::before{content:'\1F512';display:block;font-size:18px;margin-bottom:4px}.me-badges div.on::before{content:'\2B50'}
+#me-tmod,#me-tt{width:100%;font:16px Roboto,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);margin-top:6px}
+.me-word{border-left:4px solid var(--sage);padding:6px 0 6px 12px;margin:10px 0}.me-word small{display:block;color:var(--muted);font-size:12px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;max-width:980px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;text-transform:none;font:400 14px/1.35 Roboto,sans-serif}
 .tile b{font:700 17px/1.15 Poppins,sans-serif;text-transform:uppercase;color:var(--teal)}
@@ -295,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav>
   <a class="logo" href="#home"><i>C101</i>Youth C101</a>
-  <div class="links"><a href="#modules">Big questions</a><a href="#mentors">For mentors</a><a href="#sitemap">Site map</a></div>
+  <div class="links"><a href="#modules">Big questions</a><a href="#me">My journey</a><a href="#mentors">For mentors</a><a href="#sitemap">Site map</a></div>
 </nav>
 
 <!-- HOME -->
@@ -359,6 +375,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <!-- SITE MAP -->
+<main id="v-me" class="view">
+  <section class="band dark">
+    <div class="wrap">
+      <div class="outline">My journey</div>
+      <h1 style="margin:10px 0 14px">Where you've been, <span class="yel">where you're headed</span></h1>
+      <p style="max-width:60ch;color:#dbe7e1">Everything here stays on this phone. No account, no one else can see it. (Clearing your browser data clears it too.)</p>
+      <div class="me-stats" id="me-stats"></div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap me-grid">
+    <div>
+      <div class="lbl">Check in</div><h2 style="margin:6px 0 10px">Where are you right now?</h2>
+      <p style="color:var(--muted);margin:0 0 12px">No wrong answer. It just helps suggest what to explore next.</p>
+      <div class="me-chips" id="me-stage"></div>
+      <h3 style="margin:22px 0 8px">What's holding you back, or bugging you? <small style="font-weight:400;color:var(--muted);text-transform:none">Pick any</small></h3>
+      <div class="me-chips" id="me-bar"></div>
+      <h3 style="margin:24px 0 10px">Suggested for you</h3>
+      <div class="path" id="me-sugg"></div>
+    </div>
+    <div>
+      <div class="lbl">Badges</div><div class="me-badges" id="me-badges"></div>
+      <div class="lbl" style="margin-top:28px">Save a takeaway</div>
+      <p style="color:var(--muted);margin:6px 0 10px">Just finished a session with your group? Save one thing you're taking away.</p>
+      <select id="me-tmod" aria-label="Which question"></select>
+      <textarea id="me-tt" aria-label="Your takeaway" placeholder="One thing I'm taking away..." style="min-height:80px"></textarea>
+      <button class="btn" id="me-tsave" style="margin-top:8px">Save</button>
+      <div class="lbl" style="margin-top:28px">Your words</div>
+      <div id="me-words"></div>
+      <p style="margin-top:26px"><button class="ghost" id="me-clear" style="color:var(--muted);font-size:13px;padding:8px 14px">Clear my journey on this phone</button></p>
+    </div>
+  </div></section>
+</main>
 <main id="v-flows" class="view">
   <section class="band dark">
     <div class="wrap">
@@ -672,6 +720,7 @@ const EXP=[
  {id:'options',q:1,sky:false,html:`<div class="lbl">Two options</div><h2 style="font-size:clamp(30px,5vw,60px)">What am I?</h2><p class="lead">Tap the one that feels more true to you.</p><div class="choose pick" id="x-opt"><button class="card" data-v="1"><span class="lbl">Option 1</span><p>I'm a really complex machine, here by time and chance. Meaning is whatever I make up. When I die, that's it, like a stone skipped across a pond that sinks without a trace.</p></button><button class="card" data-v="2"><span class="lbl">Option 2</span><p>I'm more than a machine. I was made on purpose, by Someone, so my life has meaning I didn't have to invent.</p></button></div><div class="echo" id="x-optecho"></div>`,init:initOpt},
  {id:'hunger',sky:true,html:`<div class="lbl">Clues inside us</div><p class="lead">We all want things a machine wouldn't need: to be loved for who we are, to matter, for life to be fair, to belong.</p><h2>Hunger points to food</h2><p class="lead">C. S. Lewis noticed that hunger suggests food exists, and thirst suggests water exists. Maybe our hunger for meaning points to Someone who can actually satisfy it.</p>`},
  {id:'purpose',sky:false,html:`<div class="lbl">The Bible's first page</div><h2>Made on purpose</h2>${V('So God created mankind in his own image.','Genesis 1:27')}<p class="lead" style="margin-top:16px">You reflect him, the way a kid resembles a parent. Your worth isn't earned by grades, college acceptances, followers, looks or making your parents proud. It was given to you before you did anything.</p>`},
+ {id:'take',sky:true,html:`<div class="lbl">1-minute takeaway</div><h2 style="font-size:clamp(28px,4.5vw,56px)">What's one thing you're taking away?</h2><p class="lead">Say it out loud to the person next to you. Want to remember it? Later, on your own phone, open <b>My journey</b> and save it there.</p><p class="lead" style="color:var(--yel)">${EMBED?location.host+location.pathname.replace(/index\.html$/,'')+'#me':'Youth C101 › My journey'}</p>`},
  {id:'testi',sky:true,html:`<div class="lbl">Real story</div><h2 style="font-size:clamp(28px,4.5vw,56px)">"I thought I had to earn it"</h2>${PH('Student testimony video','60 to 90 sec','A high schooler on a time they felt they only mattered for grades, looks or followers, and what changed when they heard they were made on purpose.')}`},
  {id:'reflect',sky:true,html:`<div class="lbl">Your turn</div><h2 style="font-size:clamp(28px,4.5vw,56px)">I feel most like I matter when...</h2><label for="x-ref" class="lead" style="display:block;margin-bottom:10px">Finish the sentence. Only you can see this; it stays on this device.</label><textarea id="x-ref"></textarea><div class="saved" id="x-saved"></div>`,init:initRef},
  {id:'genesis',d:1,sky:false,html:`<div class="lbl">Go deeper</div><h2>Read it yourself</h2><p class="lead">The Bible's first page is short. Read it and count how many times God calls what he made "good."</p><p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 'Roboto Condensed',sans-serif;text-transform:uppercase" href="https://www.biblegateway.com/passage/?search=Genesis+1&amp;version=NIV" target="_blank" rel="noopener">Read Genesis 1</a></p><p class="lead" style="font-size:16px;color:#b9cfc6">Opens in a new tab. It takes about five minutes.</p>`},
@@ -755,7 +804,9 @@ function openStage(m,start){
   const S=$('#stage');S.classList.add('on');S.classList.remove('shownotes');
   $('#s-notes').style.display=m==='present'?'':'none';
   $('#s-timerbox').style.display=m==='present'||m==='video'?'flex':'none';
-  slides=m==='video'?videoSlides():m==='present'?presentSlides():m==='setup'?SETUP:PLANS[st.time].split(' ').map(id=>EXP.find(x=>x.id===id));
+  slides=m==='video'?videoSlides():m==='present'?presentSlides():m==='setup'?SETUP:PLANS[st.time].split(' ').filter(id=>st.who==='solo'||!['reflect','deep1','deep2'].includes(id)).map(id=>EXP.find(x=>x.id===id));
+  if(m==='explore'&&st.who!=='solo')slides.push(EXP.find(x=>x.id==='take'));
+  if((m==='video'||m==='present')&&st.set!=='one')slides.push({take:1});
   if(m==='explore'&&location.hash!=='#explore-'+st.mod)history.replaceState(null,'','#explore-'+st.mod);
   $('#s-label').textContent=m==='video'?`${MODS[0].q} · Video with pauses · ${LENS[st.len].name}`:m==='present'?`Topic 1 · ${LENS[st.len].name} · ${SETS[st.set].name}`:m==='setup'?'Your journey':`${MODS[0].q} · ${TIMES().find(t=>t[0]==st.time)[1]} · Self-paced`;
   document.body.style.overflow='hidden';
@@ -771,6 +822,7 @@ function showSlide(){
   $('#ticks').innerHTML=slides.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('');
   $('#s-prev').disabled=si===0;
   $('#s-next').textContent=si===slides.length-1?(mode==='setup'?'Go':'Finish'):'Next';
+  if(slides[si]&&slides[si].take){const t=EXP.find(x=>x.id==='take');sc.className='scene sky';sc.innerHTML=`<div class="inner">${t.html}</div>`;tLeft=60;paintTimer();sc.scrollTop=0;return}
   if(mode==='present'){
     const {s,mins,pt,pi,pn}=slides[si];const len=st.len;
     sc.className='scene '+(s.k==='watch'||(pt&&pi%2)?'sky':'');
@@ -804,7 +856,7 @@ function paintTimer(){const m=Math.floor(tLeft/60),s=tLeft%60;const el=$('#s-tim
 function stopTimer(){clearInterval(tInt);tRun=0;tInt=0;if($('#s-play'))paintTimer()}
 function startTimer(){stopTimer();tRun=1;tInt=setInterval(()=>{if(tLeft>0)tLeft--;paintTimer();if(!tLeft){stopTimer();if(mode==='video'&&$('#stage').classList.contains('on')&&si<slides.length-1){si++;showSlide()}}},1000);paintTimer()}
 $('#s-play').addEventListener('click',()=>{if(tRun)stopTimer();else startTimer()});
-$('#s-next').addEventListener('click',()=>{if(si<slides.length-1){si++;showSlide()}else if(mode==='setup')launch();else closeStage()});
+$('#s-next').addEventListener('click',()=>{if(si<slides.length-1){si++;showSlide()}else if(mode==='setup')launch();else{markDone(st.mod);closeStage();if(st.who==='solo'&&mode==='explore'){location.hash='me'}}});
 $('#s-prev').addEventListener('click',()=>{if(si>0){si--;showSlide()}});
 $('#s-exit').addEventListener('click',closeStage);
 $('#s-notes').addEventListener('click',()=>$('#stage').classList.toggle('shownotes'));
@@ -821,12 +873,12 @@ document.addEventListener('keydown',e=>{
 const IDEAS=[
  {side:'s',t:'Testimony strip',d:'Short videos of high schoolers telling their own stories, on the homepage.',where:'Homepage'},
  {side:'s',t:'Testimony in every topic',d:'A 60-to-90-second "how this question hit me" clip. Placeholder slots are now in topic 1, right after "Made on purpose".',where:'Middle of every topic'},
- {side:'s',t:'Type your answer',d:'A box at every pause and question. Keep it private, or send it to a leader.',where:'Every pause and question'},
+ {side:'s',t:'Send answers to a mentor',d:'Opt-in: share your journey and answers with your mentor. Needs the optional profile and a small free backend.',where:'My journey'},
  {side:'s',t:'Live answer wall',d:'In groups, everyone types on their phone and answers show on the shared screen.',where:'Video with pauses, talk from the front, small group'},
  {side:'m',t:'Clip library',d:'Pick a testimony video to play in the session.',where:'Session plan and presenter'},
  {side:'m',t:'See sent answers',d:'Read what students chose to send, to follow up one-on-one.',where:'Mentor portal'}
 ];
-const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Typed answers','Should they stay private on the phone, or be sent to a leader? Sending them needs a small free backend.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
+const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Optional profile','Sign-in to sync across phones and share with a mentor needs a small free backend (recommended: Firebase free plan). Waiting on decisions: who can see what, and parent consent for under-18s.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
 function paintSitemap(){
   const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
@@ -842,7 +894,9 @@ function paintSitemap(){
     card('Video with pauses','<p>Plays on its own, then stops on a question with a timer and picks back up.</p>'),
     card('Talk from the front','<p>Shared screen with every talk point and one question. Uses the mentor presenter.</p>'),
     card('Small group discussion','<p>Shared screen, a short talk, then the full question bank.</p>'),
-    card('Take a step + explore another','<p>One thing to try this week, then any other question, whenever they are curious.</p>')
+    card('Take a step + explore another','<p>One thing to try this week, then any other question, whenever they are curious.</p>'),
+    card('Typing depends on the setting','<p>On your own: typing boxes for reflection. Any group: no typing, phones away; it ends on a 1-minute takeaway (say it out loud, save it later in My journey).</p>'),
+    card('My journey','<p>No account, saved on the phone: questions explored, answers and takeaways, weeks in a row, '+BADGES.length+' badges, a "where am I?" check-in ('+STAGES.length+' stages) and '+BARRIERS.length+' "what\'s holding you back" taps that suggest the next questions.</p>')
   ].join('');
   $('#sm-shelves').innerHTML=SHELVES.map(sh=>`<div class="c"><b>${sh.name}</b><p>${sh.d}</p>${ul(MODS.filter(m=>m.shelf===sh.k).map(m=>[`<span${m.live?'':' class="soon"'}>${m.q}${m.live?'':' (coming soon)'}</span>`+(m.refs||m.src?`<br><small style="opacity:.75">Source: ${[m.refs,m.src&&!(m.refs||'').includes('apologeticsqna')?'apologeticsqna.com':''].filter(Boolean).join('; ')}</small>`:''),false]))}</div>`).join('');
   $('#sm-mentor').innerHTML=[
@@ -897,10 +951,55 @@ $('#flows').addEventListener('click',e=>{
   else if(d.c){runFlow(PATHS[+d.c][2]);return}
   paintFlows();
 });
+
+/* ---------- My journey (all on this phone) ---------- */
+const today=()=>new Date().toISOString().slice(0,10);
+const wkey=d=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7));return t.toISOString().slice(0,10)};
+const LOG=()=>Object.assign({visits:[],done:{},take:[]},store.get('log',{}));
+const putLog=l=>store.set('log',l);
+(function(){const l=LOG();if(!l.visits.includes(today())){l.visits.push(today());putLog(l)}})();
+function markDone(id){const l=LOG();if(!l.done[id])l.done[id]=today();putLog(l)}
+function weekStreak(l){const ws=new Set(l.visits.map(wkey));let n=0,d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));if(!ws.has(d.toISOString().slice(0,10)))d.setDate(d.getDate()-7);while(ws.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-7)}return n}
+const STAGES=[['curious','Just curious','Not sure what I think'],['exploring','Exploring','Open to it, lots of questions'],['considering','Seriously considering','Thinking about following Jesus'],['new','Just started following Jesus','Recently decided'],['following','Following Jesus for a while','Want to go deeper']];
+const BARRIERS=[['exist',"Not sure God exists",[14,15,13]],['science','Science and faith',[15,14]],['suffering','Why there\'s so much pain',[13,2]],['bible','Can I trust the Bible?',[3,17]],['religions','Other religions',[16,4]],['church','Christians or church let me down',[18,8]],['enough',"I don't feel good enough",[10,8,1]],['family','Family pressure',[11,12]],['stress','Too stressed or busy',[9,12]],['identity','Gender and sexuality',[25,10]],['death','What happens after we die',[19,5]],['jesus','Who Jesus really is',[4,17,5]]];
+const STAGE_PICKS={curious:[1,7,10,9],exploring:[2,3,4,14],considering:[5,6,17],new:[20,21,22],following:[22,23,24,21]};
+const WORDS=[['ref','I feel most like I matter when...',1],['d1',"A big question I've had at 2 a.m.",1],['d2','If I was made on purpose, this week would change...',1]];
+const BADGES=[['First step','Finished your first question',l=>Object.keys(l.done).length>=1],['Curious','Explored 3 questions',l=>Object.keys(l.done).length>=3],['Honest','Wrote your first answer',l=>WORDS.some(w=>store.get(w[0],''))||l.take.length>0],['Checked in','Shared where you are',()=>!!store.get('stage',null)],['Shelf hopper','Questions from 3 shelves',l=>new Set(Object.keys(l.done).map(id=>(MODS.find(m=>m.id==id)||{}).shelf)).size>=3],['Regular','3 weeks in a row',l=>weekStreak(l)>=3]];
+function suggestions(){
+  const l=LOG(),stg=store.get('stage',null),bar=store.get('bar',[]),score={};
+  bar.forEach(k=>{const b=BARRIERS.find(x=>x[0]===k);b&&b[2].forEach((id,i)=>score[id]=(score[id]||0)+3-i)});
+  (STAGE_PICKS[stg]||STAGE_PICKS.curious).forEach((id,i)=>score[id]=(score[id]||0)+2-i*0.3);
+  return MODS.filter(m=>score[m.id]&&!l.done[m.id]).sort((a,b)=>(b.live?10:0)+score[b.id]-((a.live?10:0)+score[a.id])).slice(0,4);
+}
+function paintMe(){
+  const l=LOG(),n=Object.keys(l.done).length,words=WORDS.filter(w=>store.get(w[0],'')).length+l.take.length;
+  $('#me-stats').innerHTML=[[n,'questions explored'],[words,'answers saved'],[weekStreak(l),'weeks in a row'],[BADGES.filter(b=>b[2](l)).length+'/'+BADGES.length,'badges']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  const stg=store.get('stage',null),bar=store.get('bar',[]);
+  $('#me-stage').innerHTML=STAGES.map(([k,a,b])=>`<button data-stage="${k}" aria-pressed="${stg===k}">${a}<small>${b}</small></button>`).join('');
+  $('#me-bar').innerHTML=BARRIERS.map(([k,a])=>`<button data-bar="${k}" aria-pressed="${bar.includes(k)}">${a}</button>`).join('');
+  const sg=suggestions();
+  $('#me-sugg').innerHTML=sg.length?sg.map(m=>`<div class="mod ${m.live?'live':''}" data-id="${m.id}" ${m.live?'tabindex="0" role="link"':''}><span class="n" aria-hidden="true">?</span><h3>${m.q}<small class="ch">${shelfOf(m.shelf).name}</small></h3><span class="tag">${m.live?'Explore':'Coming soon'}</span></div>`).join(''):'<p style="color:var(--muted)">Check in above and we\'ll suggest what to explore next.</p>';
+  $('#me-badges').innerHTML=BADGES.map(([t,d,f])=>`<div class="${f(l)?'on':''}"><b>${t}</b>${d}</div>`).join('');
+  $('#me-tmod').innerHTML=MODS.filter(m=>m.live||l.done[m.id]).map(m=>`<option value="${m.id}">${m.q}</option>`).join('');
+  const ws=[...WORDS.filter(w=>store.get(w[0],'')).map(w=>({h:w[1],t:store.get(w[0],''),q:(MODS.find(m=>m.id==w[2])||{}).q})),...l.take.slice().reverse().map(x=>({h:'Takeaway · '+x.d,t:x.t,q:(MODS.find(m=>m.id==x.mod)||{}).q}))];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('#me-words').innerHTML=ws.length?ws.map(w=>`<div class="me-word"><small>${esc(w.q||'')} · ${esc(w.h)}</small>${esc(w.t)}</div>`).join(''):'<p style="color:var(--muted)">Answers you write on your own, and takeaways you save, will show up here so you can look back on them.</p>';
+}
+$('#v-me').addEventListener('click',e=>{
+  const b=e.target.closest('button');const md=e.target.closest('#me-sugg .mod.live');
+  if(md){st.mod=+md.dataset.id;save();openStage('setup',1);return}
+  if(!b)return;
+  if(b.dataset.stage){store.set('stage',store.get('stage',null)===b.dataset.stage?null:b.dataset.stage);paintMe()}
+  else if(b.dataset.bar){const a=store.get('bar',[]),k=b.dataset.bar;store.set('bar',a.includes(k)?a.filter(x=>x!==k):[...a,k]);paintMe()}
+  else if(b.id==='me-tsave'){const t=$('#me-tt').value.trim();if(!t)return;const l=LOG();l.take.push({d:today(),mod:+$('#me-tmod').value,t});putLog(l);$('#me-tt').value='';paintMe()}
+  else if(b.id==='me-clear'){if(b.dataset.sure){['log','stage','bar','ref','d1','d2','poll','opt'].forEach(k=>{try{localStorage.removeItem('yc101-'+k)}catch(e){}});paintMe()}else{b.dataset.sure=1;b.textContent='Tap again to erase everything here'}}
+});
 function route(){
   const h=location.hash.slice(1)||'home';
-  const lead=/^lead-\d+$/.test(h),exp=/^explore-\d+$/.test(h),men=h==='mentors',map=h==='sitemap',flo=h==='flows';
-  $('#v-home').classList.toggle('on',!lead&&!men&&!map&&!flo);
+  const lead=/^lead-\d+$/.test(h),exp=/^explore-\d+$/.test(h),men=h==='mentors',map=h==='sitemap',flo=h==='flows',me=h==='me';
+  $('#v-home').classList.toggle('on',!lead&&!men&&!map&&!flo&&!me);
+  $('#v-me').classList.toggle('on',me);
+  if(me){paintMe();window.scrollTo(0,0)}
   $('#v-flows').classList.toggle('on',flo);
   if(flo){paintFlows();window.scrollTo(0,0)}
   $('#v-sitemap').classList.toggle('on',map);
