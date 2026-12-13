@@ -67,6 +67,34 @@ nav .links a{padding:12px 4px}
 .go .sum{font-size:14px;color:#cfe0d8}
 
 /* modules */
+.ph{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--yel);border-radius:16px;padding:12px 14px;background:rgba(248,200,30,.10);text-align:left;margin:12px 0;max-width:560px}
+.ph .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--yel);color:var(--teal);display:grid;place-items:center;font-size:16px}
+.ph b{display:block;font:700 13px/1.2 'Roboto Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:inherit}
+.ph p{margin:4px 0 0;font-size:15px;line-height:1.4;opacity:.9}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:26px;align-items:start}
+.fcard h3{margin:4px 0 6px}.fcard .lbl{color:var(--sage)}.fcard .why{font-size:15px;color:var(--muted);margin:0 0 6px}
+.fcard .pc{font-size:14px;margin:0 0 14px;padding-left:18px}.fcard .pc li{margin-bottom:2px}
+.phone{background:#0b1416;color:#fff;border-radius:30px;border:8px solid #1d2a2d;height:640px;max-width:380px;overflow:auto;padding:20px 16px;position:relative}
+.phone h4{font:700 22px/1.15 Poppins,sans-serif;text-transform:uppercase;margin:6px 0 8px}
+.phone .sm{font-size:14px;color:#b9cfc6;margin:0 0 12px}
+.phone .k{font:700 12px/1 'Roboto Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel);margin:14px 0 6px}
+.phone .ph{margin:8px 0}.phone .ph p{font-size:13px}
+.phone .opt2{display:block;width:100%;text-align:left;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:10px 12px;margin:0 0 8px;font:500 15px/1.25 Roboto,sans-serif;text-transform:none;cursor:pointer}
+.phone .opt2 small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
+.phone .opt2:disabled{opacity:.35;cursor:not-allowed}
+.phone .opt2:hover:not(:disabled){border-color:var(--yel)}
+.phone .chips{display:flex;flex-wrap:wrap;gap:6px}
+.phone .chips button{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 11px;font:500 13px/1 Roboto,sans-serif;text-transform:none;cursor:pointer}
+.phone .chips button[aria-pressed=true]{background:var(--yel);color:var(--teal);border-color:var(--yel)}
+.phone .chips button:disabled{opacity:.3}
+.phone .go{display:block;width:100%;background:var(--yel);color:var(--teal);border:0;border-radius:999px;padding:14px;font:700 15px/1.2 'Roboto Condensed',sans-serif;text-transform:uppercase;cursor:pointer;margin:12px 0}
+.phone .back{background:none;border:0;color:#b9cfc6;font:500 13px Roboto,sans-serif;padding:0;cursor:pointer;text-transform:none}
+.phone .dots{display:flex;gap:4px;margin-bottom:8px}.phone .dots i{height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.2)}.phone .dots i.on{background:var(--yel)}
+.phone .path2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phone .path2 .opt2{margin:0;min-height:78px}
+.rec{background:var(--soft);border-left:6px solid var(--yel);border-radius:12px;padding:14px 18px;max-width:760px;font-size:16px}
+.rec b{display:block;margin-bottom:4px}
+@media(max-width:640px){.phone{border-width:0;border-radius:18px;height:auto;max-height:none}}
 .shelf{margin-top:34px}.shelf-h{font:700 22px/1.2 Poppins,sans-serif;text-transform:uppercase;color:var(--teal);margin:0}.shelf-d{color:var(--muted);margin:6px 0 0;max-width:60ch}
 .path .mod .ext{flex:none;font:700 13px/1 'Roboto Condensed',sans-serif;color:var(--teal);text-decoration:underline;white-space:nowrap}
 .poll .grp{grid-column:1/-1;font:700 13px/1 'Roboto Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel);margin-top:8px}
@@ -309,6 +337,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <!-- SITE MAP -->
+<main id="v-flows" class="view">
+  <section class="band dark">
+    <div class="wrap">
+      <div class="outline">Try three flows</div>
+      <h1 style="margin:10px 0 14px">One topic, <span class="yel">three ways in</span></h1>
+      <p style="max-width:62ch;color:#dbe7e1">Same topic ("What is the purpose of my life?") and the same content behind it. The only difference is how someone gets from the topic to the right version for their setting and time. Every phone below works: tap through, and it opens the real session.</p>
+      <p style="max-width:62ch;color:#dbe7e1">Yellow dashed boxes are placeholders where a video would help. Nothing has been filmed yet.</p>
+    </div>
+  </section>
+  <section class="band"><div class="wrap">
+    <div class="rec"><b>My pick: C, with B's "change it" chips as the custom option.</b> Students and leaders think in situations ("me and a friend at boba," "Friday big room"), not in settings × modes × minutes. One tap covers about 90% of cases, and "Build my own" still reaches every combination.</div>
+    <div class="flows" id="flows"></div>
+  </div></section>
+</main>
 <main id="v-sitemap" class="view">
   <section class="band dark">
     <div class="wrap">
@@ -333,15 +375,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="outline">Mentor portal</div>
       <h1 style="margin:10px 0 14px">Lead a <span class="yel">conversation</span></h1>
-      <p style="max-width:58ch;color:#dbe7e1">Everything for leaders lives here: session plans for each module at 30, 15 or 5 minutes, notes for large group, small group, two-on-one and one-on-one, mentor notes, and a full-screen presenter with timers. Students never need to see this side.</p>
+      <p style="max-width:58ch;color:#dbe7e1">Everything for leaders lives here: session plans for each topic at 30, 15 or 5 minutes, notes for large group, small group, two-on-one and one-on-one, mentor notes, and a full-screen presenter with timers. Students never need to see this side.</p>
     </div>
   </section>
   <section class="band">
     <div class="wrap mp">
       <div>
         <div class="lbl">Plan a session</div>
-        <div class="q"><h3 style="margin:14px 0 10px">Module</h3><div class="seg" id="m-mod"></div></div>
-        <div class="q"><h3 style="margin:18px 0 6px">Who's in the room, and how long?</h3><p style="color:var(--muted);font-size:15px;margin:0 0 12px">Every module works in every setting and length. Tap a box to open that plan.</p><div class="matrix" id="m-grid"></div></div>
+        <div class="q"><h3 style="margin:14px 0 10px">Topic</h3><div class="seg" id="m-mod"></div></div>
+        <div class="q"><h3 style="margin:18px 0 6px">Who's in the room, and how long?</h3><p style="color:var(--muted);font-size:15px;margin:0 0 12px">Every topic works in every setting and length. Tap a box to open that plan.</p><div class="matrix" id="m-grid"></div></div>
       </div>
       <div>
         <div class="lbl">Mentor notes</div>
@@ -381,7 +423,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <footer class="band" style="padding-block:28px">
-  <div class="wrap"><span>Youth C101 (working name) · draft v0.1 · <a href="#mentors">Mentor portal</a> · <a href="#sitemap">Site map</a></span><span>Adapted from Course 101 (course101.online)</span></div>
+  <div class="wrap"><span>Youth C101 (working name) · draft v0.1 · <a href="#mentors">Mentor portal</a> · <a href="#sitemap">Site map</a> · <a href="#flows">Compare flows</a></span><span>Adapted from Course 101 (course101.online)</span></div>
 </footer>
 
 <!-- STAGE: presenter and explore -->
@@ -436,6 +478,7 @@ const HOW=[['Watch','A short hook about your own life. No lectures.'],['Think','
 const REEL={url:'https://www.instagram.com/reel/DfAaN4RpNSf/',by:'Chris Olson (@projectppr)'};
 const EMBED=/(^|\.)github\.io$/.test(location.hostname);
 const reelCard=()=>EMBED?`<div class="reelwrap"><iframe src="${REEL.url}embed/" title="Reel by ${REEL.by}" allowfullscreen loading="lazy" scrolling="no"></iframe></div>`:`<a class="reel" href="${REEL.url}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span class="rt"><b>Watch the reel</b><small>Opens on Instagram</small><small>By ${REEL.by}</small></span></a>`;
+const PH=(type,len,desc)=>`<div class="ph"><span class="ic" aria-hidden="true">&#9654;</span><div><b>Placeholder · ${type} · ${len}</b><p>${desc}</p></div></div>`;
 const GEN=['So God created mankind in his own image.','Genesis 1:27'];
 const M1=[
  {k:'warm',id:'warm',mins:{30:3,15:0,5:0},title:'Welcome and warm-up',
@@ -451,12 +494,14 @@ const M1=[
            ['Made on purpose',"The Bible's first page shows God making the world on purpose and calling it good. Then he makes people in his own image. You reflect him, the way a kid resembles a parent. Your worth isn't earned by grades, college acceptances, followers, looks or making your parents proud. It was given to you before you did anything.",GEN],
            ['So what am I here for?',"If you were made on purpose, that question has a real answer, and it starts with the One who made you. And if we were made good, why does life sometimes feel so broken? That's a big question of its own, and you can explore it anytime."]],
        15:[['Big questions','Who am I? What am I here for?'],['Two options','A complex machine here by chance, or made on purpose by Someone.'],['Hunger points to food',"We all want things a machine wouldn't need: to be loved, to matter, for life to be fair."],['Made on purpose',"Your worth isn't earned. It was given.",GEN]]},
+  media:[['Student testimony video','60 to 90 sec','A high schooler on a time they felt they only mattered for grades, looks or followers, and what changed when they heard they were made on purpose. Play it after "Made on purpose."',[30,15]]],
   script:{15:"Most days we ask small questions, like what's for lunch or who viewed my story. But sometimes the big ones hit: Who am I? What am I here for? There are really two options. Option 1: I'm a complex machine, here by chance. Meaning is whatever I make up, and when I die, that's it. Option 2: I was made, on purpose, by Someone. Here's a clue: we all want things a machine wouldn't need, like to be loved, to matter, for life to be fair. Hunger points to food. Maybe our hunger for meaning points to Someone too. The Bible's very first page says God made people 'in his own image.' That means your worth isn't something you earn with grades or followers. It was given to you. If that's true, then 'What am I here for?' has a real answer. Let's talk about it."},
   notes:{large:'One MC runs the talk and slides. One idea per slide, big yellow keywords.',small:'Use the 4-minute script.',two:'Use the 4-minute script, then hand it back to them fast.',one:'Skip most of the talk. One or two points, then go to the go-deeper question.'}},
  {k:'talk',id:'d1',mins:{30:10,15:6,5:1},title:'Talk',titles:{5:'Ask one question'},
   qs:{30:["What's a big question you've thought about at 2 a.m.?","Option 1 or Option 2: which feels more true to you? Which would you want to be true? Why might those be different?","If you really were made on purpose, what would change about how you see yourself this week?"],
       15:["What's a big question you've thought about at 2 a.m.?","Option 1 or Option 2: which feels more true? Which would you want to be true?","If you were made on purpose, what would change this week?","If time: where do people our age look to feel like they matter? Which one hits closest for you?"],
       5:["If you're not an accident, what does that change?","Big room version: raise your hand if you've ever wondered what you're here for."]},
+  media:[['Street interviews','about 1 min','Students on a campus answering "What are you living for?" Use it as a warm-up before the first question.',[30]]],
   deeper:"When did you last feel like you didn't matter? What would you want someone to tell you in that moment?",
   notes:{large:'Break into groups of 4 to 6, each with a trained leader. Seat friends together; first-timers open up more next to someone they know. Leaders share first.',small:'Go first on Q1 with something real but not heavy. Let silence sit. If someone gives a "right answer," ask "What makes you say that?"',two:'Get them talking to each other, not just to you: "Do you agree with that?" Stretch this step to fill the time.',one:'Share your own answer about where you look to feel like you matter, then use the go-deeper question.'}},
  {k:'step',id:'close',mins:{30:4,15:2,5:1},title:'Take a step',titles:{5:'Invite'},
@@ -464,6 +509,7 @@ const M1=[
       15:['Finish the sentence: "I feel most like I matter when..."','This week: notice one "made for this" moment and one "machine on repeat" moment.'],
       5:['"We\'re digging into that question at our next session. Come check it out."','One-on-one: "Want to grab boba and talk about it?"']},
   next:'Another question to explore, anytime: Why does life feel so broken?',
+  media:[['Closing clip','30 sec','A student or leader on one small thing they tried after this question, and what they noticed.',[30]]],
   notes:{large:'Play quiet music. Optional reflection cards.',small:'Give a minute of quiet before anyone shares.',two:'Set the next time to meet before you leave.',one:'Ask if they want to keep going, and set a time.'}}
 ];
 
@@ -528,7 +574,7 @@ function weeksWidget(host,opts={}){
 /* ---------- leader plan ---------- */
 function renderLead(){
   const m=MODS[0];
-  $('#l-num').textContent='Module '+m.id;$('#l-title').textContent=m.q;$('#l-blurb').textContent=m.blurb;
+  $('#l-num').textContent='Topic '+m.id;$('#l-title').textContent=m.q;$('#l-blurb').textContent=m.blurb;
   if(!$('#l-weeks').firstChild)weeksWidget($('#l-weeks'),{id:'age-lead'});
   $('#l-len').innerHTML='<span class="lbl">Length</span>'+Object.entries(LENS).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${st.len==k}">${v.name}</button>`).join('');
   $('#l-set').innerHTML='<span class="lbl">Setting</span>'+Object.entries(SETS).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${st.set==k}">${v.name}</button>`).join('');
@@ -546,13 +592,14 @@ function stepBody(s,len){
   const qs=pick(s.qs,len);if(qs.length)h+=`<ol>${qs.map(q=>`<li>${q}</li>`).join('')}</ol>`;
   if(s.deeper&&st.set==='one')h+=`<p><b>Go deeper:</b> ${s.deeper}</p>`;
   if(s.next&&len!=5)h+=`<p><b>${s.next}</b></p>`;
+  (s.media||[]).filter(m=>m[3].includes(+len)).forEach(m=>h+=PH(m[0],m[1],m[2]));
   return h;
 }
 $('#l-len').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.len=+b.dataset.v;save();renderLead()}});
 $('#l-set').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.set=b.dataset.v;save();renderLead()}});
 $('#copy').addEventListener('click',async e=>{
   const ss=stepsFor(st.len);let t=0;
-  const txt=`Youth C101 · Module 1: What is the purpose of my life?\n${LENS[st.len].name} · ${SETS[st.set].name}\n\n`+ss.map(s=>{const f=t;t+=s.mins[st.len];const tmp=document.createElement('div');tmp.innerHTML=stepBody(s,st.len);return `${f}–${t} min · ${KINDS[s.k].name}: ${tt(s,st.len)}\n${tmp.innerText.trim()}\nLeader note: ${s.notes[st.set]}`}).join('\n\n');
+  const txt=`Youth C101 · Topic 1: What is the purpose of my life?\n${LENS[st.len].name} · ${SETS[st.set].name}\n\n`+ss.map(s=>{const f=t;t+=s.mins[st.len];const tmp=document.createElement('div');tmp.innerHTML=stepBody(s,st.len);return `${f}–${t} min · ${KINDS[s.k].name}: ${tt(s,st.len)}\n${tmp.innerText.trim()}\nLeader note: ${s.notes[st.set]}`}).join('\n\n');
   try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked'}
   setTimeout(()=>e.target.textContent='Copy guide',1800);
 });
@@ -564,7 +611,7 @@ function videoSlides(){
   stepsFor(len).forEach(s=>{
     const pp=s.pts&&s.pts[len];
     if(s.k==='watch')out.push({kind:'reel'});
-    else if(pp)pp.forEach(pt=>out.push({kind:'cap',pt,secs:Math.min(30,Math.max(8,Math.round(pt[1].split(' ').length/2.4)))}));
+    else if(pp){pp.forEach(pt=>out.push({kind:'cap',pt,secs:Math.min(30,Math.max(8,Math.round(pt[1].split(' ').length/2.4)))}));(s.media||[]).filter(m=>m[3].includes(+len)).forEach(m=>out.push({kind:'ph',m,secs:20}))}
     else{const qs=pick(s.qs,len);const secs=Math.max(20,Math.round(s.mins[len]*60/Math.max(1,qs.length)));qs.forEach((q,i)=>out.push({kind:s.k==='step'?'end':'pause',q,secs,title:tt(s,len),i,n:qs.length,next:s.next}))}
   });
   return out;
@@ -576,7 +623,7 @@ function presentSlides(){
 }
 const V=(v,c)=>`<div class="verse" style="font-size:22px">${v}<cite style="color:#b9cfc6">${c}</cite></div>`;
 const EXP=[
- {id:'title',q:1,sky:false,html:`<div class="outline">Big question</div><h2 style="font-size:clamp(34px,6vw,72px)">What is the purpose of my life?</h2><p class="lead">Who am I, and what am I here for? Take your time. No one is grading this.</p>`},
+ {id:'title',q:1,sky:false,html:`<div class="outline">Big question</div><h2 style="font-size:clamp(34px,6vw,72px)">What is the purpose of my life?</h2><p class="lead">Who am I, and what am I here for? Take your time. No one is grading this.</p>${PH('Welcome video','20 sec','A youth leader or student: "No church background needed, and there are no right answers. Just be honest."')}`},
  {id:'reel',q:1,sky:true,html:`<div class="lbl">Watch</div><h2 style="font-size:clamp(28px,4vw,48px)">Start here</h2>${reelCard()}<p class="lead" style="margin-top:16px">Watch it, then come back and tap Next.</p>`},
  {id:'weeks',sky:true,html:`<div class="lbl">Think</div><h2 style="font-size:clamp(28px,4vw,48px)">Your life in weeks</h2><div class="weeks" id="x-weeks"></div><div class="lines" id="x-lines"></div>`,init:()=>hookWidget('#x-weeks','#x-lines','age-x')},
  {id:'small',sky:false,html:`<div class="lbl">Think</div><p class="lead">Most days we ask small questions. What's for lunch? Did I finish the essay? Who viewed my story?</p><p class="lead">But at 2 a.m., the big ones show up.</p><h2>Who am I?</h2>`},
@@ -584,11 +631,12 @@ const EXP=[
  {id:'options',q:1,sky:false,html:`<div class="lbl">Two options</div><h2 style="font-size:clamp(30px,5vw,60px)">What am I?</h2><p class="lead">Tap the one that feels more true to you.</p><div class="choose pick" id="x-opt"><button class="card" data-v="1"><span class="lbl">Option 1</span><p>I'm a really complex machine, here by time and chance. Meaning is whatever I make up. When I die, that's it, like a stone skipped across a pond that sinks without a trace.</p></button><button class="card" data-v="2"><span class="lbl">Option 2</span><p>I'm more than a machine. I was made on purpose, by Someone, so my life has meaning I didn't have to invent.</p></button></div><div class="echo" id="x-optecho"></div>`,init:initOpt},
  {id:'hunger',sky:true,html:`<div class="lbl">Clues inside us</div><p class="lead">We all want things a machine wouldn't need: to be loved for who we are, to matter, for life to be fair, to belong.</p><h2>Hunger points to food</h2><p class="lead">C. S. Lewis noticed that hunger suggests food exists, and thirst suggests water exists. Maybe our hunger for meaning points to Someone who can actually satisfy it.</p>`},
  {id:'purpose',sky:false,html:`<div class="lbl">The Bible's first page</div><h2>Made on purpose</h2>${V('So God created mankind in his own image.','Genesis 1:27')}<p class="lead" style="margin-top:16px">You reflect him, the way a kid resembles a parent. Your worth isn't earned by grades, college acceptances, followers, looks or making your parents proud. It was given to you before you did anything.</p>`},
+ {id:'testi',sky:true,html:`<div class="lbl">Real story</div><h2 style="font-size:clamp(28px,4.5vw,56px)">"I thought I had to earn it"</h2>${PH('Student testimony video','60 to 90 sec','A high schooler on a time they felt they only mattered for grades, looks or followers, and what changed when they heard they were made on purpose.')}`},
  {id:'reflect',sky:true,html:`<div class="lbl">Your turn</div><h2 style="font-size:clamp(28px,4.5vw,56px)">I feel most like I matter when...</h2><label for="x-ref" class="lead" style="display:block;margin-bottom:10px">Finish the sentence. Only you can see this; it stays on this device.</label><textarea id="x-ref"></textarea><div class="saved" id="x-saved"></div>`,init:initRef},
  {id:'genesis',d:1,sky:false,html:`<div class="lbl">Go deeper</div><h2>Read it yourself</h2><p class="lead">The Bible's first page is short. Read it and count how many times God calls what he made "good."</p><p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 'Roboto Condensed',sans-serif;text-transform:uppercase" href="https://www.biblegateway.com/passage/?search=Genesis+1&amp;version=NIV" target="_blank" rel="noopener">Read Genesis 1</a></p><p class="lead" style="font-size:16px;color:#b9cfc6">Opens in a new tab. It takes about five minutes.</p>`},
  {id:'deep1',d:1,sky:true,html:`<div class="lbl">Go deeper</div><h2 style="font-size:clamp(26px,4vw,48px)">What's a big question you've thought about at 2 a.m.?</h2><textarea id="x-d1" aria-label="Your answer"></textarea><div class="saved" id="x-d1s"></div>`,init:()=>initText('x-d1','d1')},
  {id:'deep2',d:1,sky:false,html:`<div class="lbl">Go deeper</div><h2 style="font-size:clamp(26px,4vw,48px)">If you really were made on purpose, what would change about how you see yourself this week?</h2><textarea id="x-d2" aria-label="Your answer"></textarea><div class="saved" id="x-d2s"></div>`,init:()=>initText('x-d2','d2')},
- {id:'talk',sky:true,html:`<div class="lbl">Talk it through</div><h2 style="font-size:clamp(28px,4.5vw,56px)">Ask someone</h2><p class="lead">Pick one and ask a friend, a sibling or a leader. Then really listen to their answer.</p><ul class="qs" id="x-talk"></ul><div style="margin-top:16px"><button class="btn" id="x-copy">Copy these questions</button></div>`,init:initTalk},
+ {id:'talk',sky:true,html:`<div class="lbl">Talk it through</div><h2 style="font-size:clamp(28px,4.5vw,56px)">Ask someone</h2><p class="lead">Pick one and ask a friend, a sibling or a leader. Then really listen to their answer.</p>${PH('Street interviews','about 1 min','Students on a campus answering "What are you living for?" Watch, then ask someone the same thing.')}<ul class="qs" id="x-talk"></ul><div style="margin-top:16px"><button class="btn" id="x-copy">Copy these questions</button></div>`,init:initTalk},
  {id:'step',q:1,sky:false,html:`<div class="lbl">Take a step</div><h2>This week</h2><div class="choose"><div class="card"><div class="lbl">Notice</div><p>One moment you feel "made for this," and one where you feel like "a machine on repeat."</p></div><div class="card"><div class="lbl">Share</div><p>Text them to the friend or leader who sent you this.</p></div><div class="card"><div class="lbl">Explore another</div><p>Every question stands on its own. Try "Why does life feel so broken?" whenever you're curious.</p></div></div>`}
 ];
 function hookWidget(wsel,lsel,id){
@@ -618,7 +666,7 @@ function initText(id,key){
 const TIMES=()=>[['3',st.who==='solo'?'3 minutes':'5 minutes','A quick taste'],['15','15 minutes','The core of it'],['30','30 minutes','The full session, going deeper']];
 const WHO=[['solo','Just me','Go through it on my own'],['one','Me and one other person','A friend, mentor or leader'],['small','A small group','About 3 to 8 people'],['large','A big group','A room full of people']];
 const FMTS=()=>[['self','Self-paced','One screen at a time, on your own phone'],['video','Video with pauses','Plays like a video and stops for you to '+(st.who==='solo'?'think':'talk')],['lecture','Talk from the front','A leader walks through it, with a question or two',st.who==='solo'],['discuss','Small group discussion','A short talk, then mostly conversation',st.who==='solo']];
-const PLANS={3:'title reel options step',15:'title reel weeks small poll options hunger purpose reflect step',30:'title reel weeks small poll options hunger purpose genesis reflect deep1 deep2 talk step'};
+const PLANS={3:'title reel options step',15:'title reel weeks small poll options hunger purpose testi reflect step',30:'title reel weeks small poll options hunger purpose testi genesis reflect deep1 deep2 talk step'};
 const askStep=(n,q,list,key,after)=>({html:`<div class="lbl">Step ${n} of 4</div><h2 style="font-size:clamp(28px,4.6vw,56px)">${q}</h2><div class="poll" id="su-${key}"></div>`,init:()=>{
   const P=$('#su-'+key);P.innerHTML=(typeof list==='function'?list():list).map(([v,a,b,off])=>v===null?(a?`<div class="grp">${a}</div>`:`<div class="grp" style="color:rgba(255,255,255,.55);margin-top:0;text-transform:none;letter-spacing:0">${b}</div>`):`<button data-v="${v}" aria-pressed="${st[key]==v}" ${off?'disabled class="soon"':''}>${a}<small>${b}</small></button>`).join('');
   P.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[key]=key==='mod'?+b.dataset.v:b.dataset.v;save();after()}}});
@@ -650,7 +698,7 @@ function openStage(m,start){
   $('#s-timerbox').style.display=m==='present'||m==='video'?'flex':'none';
   slides=m==='video'?videoSlides():m==='present'?presentSlides():m==='setup'?SETUP:PLANS[st.time].split(' ').map(id=>EXP.find(x=>x.id===id));
   if(m==='explore'&&location.hash!=='#explore-'+st.mod)history.replaceState(null,'','#explore-'+st.mod);
-  $('#s-label').textContent=m==='video'?`${MODS[0].q} · Video with pauses · ${LENS[st.len].name}`:m==='present'?`Module 1 · ${LENS[st.len].name} · ${SETS[st.set].name}`:m==='setup'?'Your journey':`${MODS[0].q} · ${TIMES().find(t=>t[0]==st.time)[1]} · Self-paced`;
+  $('#s-label').textContent=m==='video'?`${MODS[0].q} · Video with pauses · ${LENS[st.len].name}`:m==='present'?`Topic 1 · ${LENS[st.len].name} · ${SETS[st.set].name}`:m==='setup'?'Your journey':`${MODS[0].q} · ${TIMES().find(t=>t[0]==st.time)[1]} · Self-paced`;
   document.body.style.overflow='hidden';
   showSlide();
   $('#s-next').focus();
@@ -679,6 +727,7 @@ function showSlide(){
     const x=slides[si];sc.className='scene '+(x.kind==='pause'?'':'sky');
     let h='<div class="inner">';
     if(x.kind==='reel')h+=`<div class="lbl">Watch together</div><h2 style="font-size:clamp(28px,4vw,48px)">Start here</h2>${reelCard()}<p class="lead" style="margin-top:16px">When the reel ends, tap Next and the session plays on.</p>`;
+    else if(x.kind==='ph')h+=`<div class="lbl">Real story</div>${PH(x.m[0],x.m[1],x.m[2])}`;
     else if(x.kind==='cap')h+=`<div class="lbl">Think</div><h2>${x.pt[0]}</h2><p class="lead" style="max-width:52ch">${x.pt[1]}</p>${x.pt[2]?V(x.pt[2][0],x.pt[2][1]):''}`;
     else if(x.kind==='pause')h+=`<div class="pausepill">Paused · ${st.who==='solo'?'think about it':'talk about it'}</div><h2 style="font-size:clamp(28px,4.6vw,58px)">${x.q}</h2><p class="lead">${x.n>1?`Question ${x.i+1} of ${x.n}. `:''}It picks back up when the timer ends, or tap Next.</p>`;
     else h+=`<div class="lbl">${x.title}</div><h2 style="font-size:clamp(28px,4.6vw,58px)">${x.q}</h2>${x.next&&x.i===x.n-1&&st.len!=5?`<p class="lead" style="margin-top:20px;color:var(--yel)">${x.next}</p>`:''}`;
@@ -712,13 +761,13 @@ document.addEventListener('keydown',e=>{
 /* ---------- routing ---------- */
 const IDEAS=[
  {side:'s',t:'Testimony strip',d:'Short videos of high schoolers telling their own stories, on the homepage.',where:'Homepage'},
- {side:'s',t:'Testimony at the end',d:'A 60-second "how this question hit me" clip before Take a step.',where:'End of every question'},
+ {side:'s',t:'Testimony in every topic',d:'A 60-to-90-second "how this question hit me" clip. Placeholder slots are now in topic 1, right after "Made on purpose".',where:'Middle of every topic'},
  {side:'s',t:'Type your answer',d:'A box at every pause and question. Keep it private, or send it to a leader.',where:'Every pause and question'},
  {side:'s',t:'Live answer wall',d:'In groups, everyone types on their phone and answers show on the shared screen.',where:'Video with pauses, talk from the front, small group'},
  {side:'m',t:'Clip library',d:'Pick a testimony video to play in the session.',where:'Session plan and presenter'},
  {side:'m',t:'See sent answers',d:'Read what students chose to send, to follow up one-on-one.',where:'Mentor portal'}
 ];
-const OPENQ=[['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Typed answers','Should they stay private on the phone, or be sent to a leader? Sending them needs a small free backend.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
+const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Typed answers','Should they stay private on the phone, or be sent to a leader? Sending them needs a small free backend.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
 function paintSitemap(){
   const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
@@ -739,7 +788,7 @@ function paintSitemap(){
   $('#sm-shelves').innerHTML=SHELVES.map(sh=>`<div class="c"><b>${sh.name}</b><p>${sh.d}</p>${ul(MODS.filter(m=>m.shelf===sh.k).map(m=>[m.q+(m.src&&!m.live?' (source: apologeticsqna.com)':''),!m.live]))}</div>`).join('');
   $('#sm-mentor').innerHTML=[
     card('Mentor portal','<p>Linked in the top bar. Students never need it. Includes mentor notes.</p>'),
-    card('Pick a module','<p>Same questions, numbered, each tagged with its shelf and topic (big story ones show their C101 chapter).</p>'+ul(MODS.filter(m=>m.live).map(m=>[`Ready: ${m.id}. ${m.q}`]))),
+    card('Pick a topic','<p>Same questions, numbered, each tagged with its shelf and topic (big story ones show their C101 chapter).</p>'+ul(MODS.filter(m=>m.live).map(m=>[`Ready: ${m.id}. ${m.q}`]))),
     card('Setting × time grid',`<p>${Object.keys(SETS).length} settings × ${Object.keys(LENS).length} lengths = ${Object.keys(SETS).length*Object.keys(LENS).length} plans.</p>`+ul(Object.values(SETS).map(v=>[v.name]))),
     card('Session plan','<p>Timed steps, notes for the setting, script, verses and a copy-guide button.</p>'),
     card('Presenter','<p>Full screen, a timer for each step, leader notes.</p>')
@@ -749,10 +798,52 @@ function paintSitemap(){
   $('#sm-ideas-m').innerHTML=IDEAS.filter(i=>i.side==='m').map(idea).join('');
   $('#sm-q').innerHTML=OPENQ.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
 }
+
+/* ---------- three topic flows (compare page) ---------- */
+const FT={q:'What is the purpose of my life?',blurb:"Who am I, and what am I here for? You're not an accident."};
+const trailer=()=>PH('Topic trailer','15 to 30 sec','A fast, personal hook for this topic: a student asking "What am I even doing all this for?" Sets the stage before anyone picks anything.');
+const fl={a:{i:0,who:'solo',fmt:'self',time:'15'},b:{who:'solo',fmt:'self',time:'15'}};
+const runFlow=o=>{Object.assign(st,{mod:1},o);if(st.who==='solo'&&(st.fmt==='lecture'||st.fmt==='discuss'))st.fmt='self';save();launch()};
+const optBtns=(list,cur,attr)=>list.map(([v,a,b,off])=>`<button class="opt2" ${attr}="${v}" ${off?'disabled':''} aria-pressed="${cur==v}">${a}<small>${b}</small></button>`).join('');
+const PATHS=[
+ ['Quick look','Just me · on my phone · 3 min',{who:'solo',fmt:'self',time:'3'}],
+ ['On my own','Just me · on my phone · 15 min',{who:'solo',fmt:'self',time:'15'}],
+ ['Watch it','Just me · video with pauses · 15 min',{who:'solo',fmt:'video',time:'15'}],
+ ['With a friend','Two of us · talk it through · 15 min',{who:'one',fmt:'discuss',time:'15'}],
+ ['Small group','3 to 8 people · discussion · 30 min',{who:'small',fmt:'discuss',time:'30'}],
+ ['Big room','Friday or Monthly · from the front · 30 min',{who:'large',fmt:'lecture',time:'30'}]
+];
+function paintFlows(){
+  const A=()=>{const steps=[["Who's going through it?",WHO,'who'],['How do you want to go through it?',(()=>{const k=st.who;st.who=fl.a.who;const r=FMTS();st.who=k;return r})(),'fmt'],['How much time do you have?',[['3',fl.a.who==='solo'?'3 minutes':'5 minutes','A quick taste'],['15','15 minutes','The core of it'],['30','30 minutes','Going deeper']],'time']];
+    if(fl.a.i===0)return `<div class="k">Topic</div><h4>${FT.q}</h4><p class="sm">${FT.blurb}</p>${trailer()}<button class="go" data-a="start">Start</button><p class="sm">Then 3 quick questions before it begins.</p>`;
+    const [q,list,key]=steps[fl.a.i-1];
+    return `<div class="dots">${steps.map((x,j)=>`<i class="${j<fl.a.i?'on':''}"></i>`).join('')}</div><button class="back" data-a="back">‹ Back</button><div class="k">Step ${fl.a.i} of 3</div><h4>${q}</h4>${optBtns(list,fl.a[key],'data-'+key)}`};
+  const B=()=>{const b=fl.b,who=WHO.find(w=>w[0]===b.who),k=st.who;st.who=b.who;const fm=FMTS();st.who=k;const f=fm.find(x=>x[0]===b.fmt);
+    const chips=(list,key)=>`<div class="chips">${list.map(([v,a,,off])=>`<button data-b="${key}" data-v="${v}" aria-pressed="${b[key]==v}" ${off?'disabled':''}>${a}</button>`).join('')}</div>`;
+    return `<div class="k">Topic</div><h4>${FT.q}</h4><p class="sm">${FT.blurb}</p>${trailer()}<button class="go" data-b="go">Start · ${b.time==='3'?(b.who==='solo'?3:5):b.time} min</button><p class="sm" style="margin-top:-4px">${who[1]} · ${f?f[1]:''}. Change anything below.</p><div class="k">Who</div>${chips(WHO.map(w=>[w[0],w[1].replace('Me and one other person','+1 person')]),'who')}<div class="k">How</div>${chips(fm,'fmt')}<div class="k">Time</div>${chips([['3',b.who==='solo'?'3 min':'5 min'],['15','15 min'],['30','30 min']],'time')}`};
+  const C=()=>`<div class="k">Topic</div><h4>${FT.q}</h4><p class="sm">${FT.blurb}</p>${trailer()}<div class="k">Pick a way in</div><div class="path2">${PATHS.map((p,j)=>`<button class="opt2" data-c="${j}">${p[0]}<small>${p[1]}</small></button>`).join('')}</div><button class="opt2" data-c="own" style="margin-top:8px;text-align:center">Build my own ›<small>Pick who, how and how long</small></button>`;
+  const card=(id,name,lbl,why,pros,cons,body)=>`<div class="fcard"><div class="lbl">${lbl}</div><h3>${name}</h3><p class="why">${why}</p><ul class="pc">${pros.map(x=>`<li>+ ${x}</li>`).join('')}${cons.map(x=>`<li>− ${x}</li>`).join('')}</ul><div class="phone" id="ph-${id}">${body}</div></div>`;
+  $('#flows').innerHTML=
+    card('a','Ask first','Flow A · today\'s site','Tap Start, then answer three quick questions.',['Every combination is reachable','Simple to build and maintain'],['3 taps before any content','Asks about modes people may not know'],A())+
+    card('b','Start with defaults','Flow B','One big Start button with a sensible default. Change it with chips if you need to.',['Zero extra taps for the common case','Everything on one screen'],['Chips feel busy on a phone','Leaders have to know what to change'],B())+
+    card('c','Pick a ready-made path','Flow C · my pick','Choose from six real situations, or build your own.',['One tap, in words people already use','Maps straight onto the mentor grid'],['Six cards is a lot on a small phone','Odd combos sit behind "Build my own"'],C());
+}
+$('#flows').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+  if(d.a==='start'){fl.a.i=1}else if(d.a==='back'){fl.a.i=Math.max(0,fl.a.i-1)}
+  else if(d.who||d.fmt||d.time){const key=d.who?'who':d.fmt?'fmt':'time';fl.a[key]=d[key];if(key==='who'&&d.who==='solo'&&(fl.a.fmt==='lecture'||fl.a.fmt==='discuss'))fl.a.fmt='self';if(key==='time'){runFlow({who:fl.a.who,fmt:fl.a.fmt,time:fl.a.time});fl.a.i=0}else fl.a.i++}
+  else if(d.b==='go'){runFlow({...fl.b})}
+  else if(d.b){fl.b[d.b]=d.v;if(fl.b.who==='solo'&&(fl.b.fmt==='lecture'||fl.b.fmt==='discuss'))fl.b.fmt='self';if(d.b==='who'&&d.v!=='solo'&&fl.b.fmt==='self')fl.b.fmt='discuss'}
+  else if(d.c==='own'){fl.a.i=1;st.mod=1;save();openStage('setup',1);return}
+  else if(d.c){runFlow(PATHS[+d.c][2]);return}
+  paintFlows();
+});
 function route(){
   const h=location.hash.slice(1)||'home';
-  const lead=/^lead-\d+$/.test(h),exp=/^explore-\d+$/.test(h),men=h==='mentors',map=h==='sitemap';
-  $('#v-home').classList.toggle('on',!lead&&!men&&!map);
+  const lead=/^lead-\d+$/.test(h),exp=/^explore-\d+$/.test(h),men=h==='mentors',map=h==='sitemap',flo=h==='flows';
+  $('#v-home').classList.toggle('on',!lead&&!men&&!map&&!flo);
+  $('#v-flows').classList.toggle('on',flo);
+  if(flo){paintFlows();window.scrollTo(0,0)}
   $('#v-sitemap').classList.toggle('on',map);
   if(map){paintSitemap();window.scrollTo(0,0)}
   $('#v-lead').classList.toggle('on',lead);
