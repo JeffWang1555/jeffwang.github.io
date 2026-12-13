@@ -97,6 +97,12 @@ nav .links a{padding:12px 4px}
 @media(max-width:640px){.phone{border-width:0;border-radius:18px;height:auto;max-height:none}}
 .lastlead{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-left:6px solid var(--yel);border-radius:12px;padding:14px 16px;margin-bottom:22px}
 .lastlead b{display:block;font:700 17px/1.2 Poppins,sans-serif;text-transform:uppercase;margin:4px 0}.lastlead span{color:var(--muted);font-size:14px}
+.sync{background:var(--soft);border-left:6px solid var(--sage);border-radius:12px;padding:14px 16px;margin:0 0 26px}
+.sync h3{margin:0 0 6px;font-size:17px}.sync p{margin:0 0 10px;font-size:14px;color:var(--muted)}.sync .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sync input{font:600 16px/1 Roboto,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;width:9em;text-transform:uppercase;background:var(--card);color:var(--ink)}
+.sync .code{font:700 30px/1 Poppins,sans-serif;letter-spacing:.12em;color:var(--teal)}.sync .small{font-size:13px;padding:8px 12px}.sync .err{color:#b3261e}
+.sync .tag2{display:inline-block;background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;margin:0 6px 6px 0}
+.stu{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:10px}.stu summary{cursor:pointer;font-weight:700}.stu small{color:var(--muted)}.stu ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .team{font-size:14px;color:var(--muted);margin:0 0 16px}.team a{color:var(--teal);font-weight:700}
 .quiet{margin:18px 0 0;font-size:14px;color:#b9cfc6}
 .promise{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
@@ -390,7 +396,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="outline">My journey</div>
       <h1 style="margin:10px 0 14px">Where you've been, <span class="yel">where you're headed</span></h1>
-      <p style="max-width:60ch;color:#dbe7e1">Everything here stays on this phone. No account, no one else can see it. (Clearing your browser data clears it too.)</p>
+      <p style="max-width:60ch;color:#dbe7e1">No account needed: this saves on your phone. Want it on every device, or want your mentor to see it? Sign in below. That part is optional.</p>
       <div class="me-stats" id="me-stats"></div>
     </div>
   </section>
@@ -405,6 +411,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="path" id="me-sugg"></div>
     </div>
     <div>
+      <div id="me-sync" class="sync"></div>
       <div class="lbl">Badges</div><div class="me-badges" id="me-badges"></div>
       <div class="lbl" style="margin-top:28px">Save a takeaway</div>
       <p style="color:var(--muted);margin:6px 0 10px">Just finished a session with your group? Save one thing you're taking away.</p>
@@ -467,6 +474,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div>
         <p class="team">For the planning team: <a href="#sitemap">Site map</a> · <a href="#flows">Compare flows</a></p>
+        <div id="m-students" class="sync"></div>
         <div class="lbl">Mentor notes</div>
         <ul class="rules" id="rules"></ul>
       </div>
@@ -888,12 +896,11 @@ document.addEventListener('keydown',e=>{
 const IDEAS=[
  {side:'s',t:'Testimony strip',d:'Short videos of high schoolers telling their own stories, on the homepage.',where:'Homepage'},
  {side:'s',t:'Testimony in every topic',d:'A 60-to-90-second "how this question hit me" clip. Placeholder slots are now in topic 1, right after "Made on purpose".',where:'Middle of every topic'},
- {side:'s',t:'Send answers to a mentor',d:'Opt-in: share your journey and answers with your mentor. Needs the optional profile and a small free backend.',where:'My journey'},
  {side:'s',t:'Live answer wall',d:'In groups, everyone types on their phone and answers show on the shared screen.',where:'Video with pauses, talk from the front, small group'},
  {side:'m',t:'Clip library',d:'Pick a testimony video to play in the session.',where:'Session plan and presenter'},
- {side:'m',t:'See sent answers',d:'Read what students chose to send, to follow up one-on-one.',where:'Lead a session'}
+ {side:'m',t:'Mentor nudges',d:'A gentle "haven\'t seen you in a while" note, or a suggested next question sent from the mentor view.',where:'Lead · Your students'}
 ];
-const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Optional profile','Sign-in to sync across phones and share with a mentor needs a small free backend (recommended: Firebase free plan). Waiting on decisions: who can see what, and parent consent for under-18s.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
+const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['School Google accounts','Sign-in uses Google. Many school-issued accounts block outside sign-ins, so students may need a personal Gmail. Add an email-link sign-in as a backup?'],['Who can be a mentor','Today anyone signed in can make a mentor code, and a student only shares by typing a code their mentor gives them. Limit codes to an approved list of leaders?'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
 function paintSitemap(){
   const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
@@ -911,7 +918,8 @@ function paintSitemap(){
     card('Small group discussion','<p>Shared screen, a short talk, then the full question bank.</p>'),
     card('Take a step + explore another','<p>One thing to try this week, then any other question, whenever they are curious.</p>'),
     card('Typing depends on the setting','<p>On your own: typing boxes for reflection. Any group: no typing, phones away; it ends on a 1-minute takeaway (say it out loud, save it later in My journey).</p>'),
-    card('My journey','<p>No account, saved on the phone: questions explored, answers and takeaways, weeks in a row, '+BADGES.length+' badges, a "where am I?" check-in ('+STAGES.length+' stages) and '+BARRIERS.length+' "what\'s holding you back" taps that suggest the next questions.</p>')
+    card('My journey','<p>No account needed, saved on the phone: questions explored, answers and takeaways, weeks in a row, '+BADGES.length+' badges, a "where am I?" check-in ('+STAGES.length+' stages) and '+BARRIERS.length+' "what\'s holding you back" taps that suggest the next questions.</p>'),
+    card('Optional sign-in','<p>Sign in with Google to sync My journey across phones. Then type your mentor\'s 6-letter code to let them see your journey and answers. You can stop sharing or delete your saved copy anytime.</p>')
   ].join('');
   $('#sm-shelves').innerHTML=SHELVES.map(sh=>`<div class="c"><b>${sh.name}</b><p>${sh.d}</p>${ul(MODS.filter(m=>m.shelf===sh.k).map(m=>[`<span${m.live?'':' class="soon"'}>${m.q}${m.live?'':' (coming soon)'}</span>`+(m.refs||m.src?`<br><small style="opacity:.75">Source: ${[m.refs,m.src&&!(m.refs||'').includes('apologeticsqna')?'apologeticsqna.com':''].filter(Boolean).join('; ')}</small>`:''),false]))}</div>`).join('');
   $('#sm-mentor').innerHTML=[
@@ -919,7 +927,8 @@ function paintSitemap(){
     card('1. Pick a topic','<p>Only ready topics are listed; the rest are counted as coming soon.</p>'+ul(MODS.filter(m=>m.live).map(m=>[`Topic ${m.id}. ${m.q}`]))),
     card('2. Group size × length',`<p>${Object.keys(SETS).length} sizes × ${Object.keys(LENS).length} lengths = ${Object.keys(SETS).length*Object.keys(LENS).length} plans, one tap.</p>`+ul(Object.values(SETS).map(v=>[v.name]))),
     card('3. Plan','<p>Timed steps, notes for that group size, script, verses, video placeholders, copy-guide button.</p>'),
-    card('4. Run it','<p><b>Run it</b>: you lead on the shared screen (big group = talk from the front, smaller = discussion). Or <b>Run as video with pauses</b>. Groups end on a 1-minute spoken takeaway, no phones.</p>')
+    card('4. Run it','<p><b>Run it</b>: you lead on the shared screen (big group = talk from the front, smaller = discussion). Or <b>Run as video with pauses</b>. Groups end on a 1-minute spoken takeaway, no phones.</p>'),
+    card('Your students','<p>On the Lead page: sign in, get your 6-letter mentor code, give it to a student. Once they add it, you see their check-in, what\'s holding them back, questions explored, answers and takeaways, to follow up one-on-one.</p>')
   ].join('');
   const idea=i=>`<div class="c"><b>Idea: ${i.t}</b><p>${i.d}</p><small>Fits at: ${i.where}</small></div>`;
   $('#sm-ideas-s').innerHTML=IDEAS.filter(i=>i.side==='s').map(idea).join('');
@@ -1031,7 +1040,136 @@ function route(){
 }
 addEventListener('hashchange',route);
 route();
+window.YC={repaint:route,MODS,STAGES,BARRIERS,WORDS};
 }
+</script>
+<script>
+/* ---------- optional sign-in: sync My journey + share with a mentor (Firebase, free plan) ---------- */
+(async()=>{
+const box=document.getElementById('me-sync'),mbox=document.getElementById('m-students');
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(!/(^|\.)github\.io$/.test(location.hostname)){
+  box.innerHTML='<h3>Save across phones</h3><p>Optional Google sign-in, to sync your journey and share it with a mentor, works on the live site.</p>';
+  mbox.innerHTML='<h3>Your students</h3><p>Sign in on the live site to get your mentor code and see the students who share their journey with you.</p>';
+  return;
+}
+const CFG={apiKey:"AIzaSyBJb3bLX5BzjVbdwixrVPR-Wy2SVPf_DRo",authDomain:"youth-c101.firebaseapp.com",projectId:"youth-c101",storageBucket:"youth-c101.firebasestorage.app",messagingSenderId:"80628809218",appId:"1:80628809218:web:96eebb11b50101958c711b"};
+const B='https://www.gstatic.com/firebasejs/13.5.0/';
+let fb;
+try{const m=await Promise.all(['firebase-app','firebase-auth','firebase-firestore'].map(n=>import(B+n+'.js')));fb=Object.assign({},...m)}
+catch(e){box.innerHTML=mbox.innerHTML='<p>Sign-in isn\'t available right now. Everything still saves on this phone.</p>';return}
+const app=fb.initializeApp(CFG),auth=fb.getAuth(app),db=fb.getFirestore(app);
+const KEYS=['ref','d1','d2','poll','opt'];
+const get=k=>{try{const v=localStorage.getItem('yc101-'+k);return v==null?null:JSON.parse(v)}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem('yc101-'+k,JSON.stringify(v))}catch(e){}};
+const YC=window.YC||{};
+let user=null,me=null,last='',msg='',mmsg='',kids=null;
+const snap=()=>({log:Object.assign({visits:[],done:{},take:[]},get('log')||{}),stage:get('stage')||null,bar:get('bar')||[],answers:Object.fromEntries(KEYS.map(k=>[k,get(k)]).filter(x=>x[1]!=null&&x[1]!==''))});
+function merge(c){
+  const l=snap().log,cl=c.log||{};
+  l.visits=[...new Set([...l.visits,...(cl.visits||[])])].sort().slice(-400);
+  for(const [k,v] of Object.entries(cl.done||{}))if(!l.done[k]||v<l.done[k])l.done[k]=v;
+  const seen=new Set(l.take.map(x=>x.d+'|'+x.t));l.take=[...l.take,...(cl.take||[]).filter(x=>!seen.has(x.d+'|'+x.t))];
+  put('log',l);
+  if(!get('stage')&&c.stage)put('stage',c.stage);
+  if(!(get('bar')||[]).length&&(c.bar||[]).length)put('bar',c.bar);
+  for(const k of KEYS){const v=get(k);if((v==null||v==='')&&c.answers&&c.answers[k]!=null)put(k,c.answers[k])}
+}
+const ref=()=>fb.doc(db,'users',user.uid);
+async function push(force){
+  if(!user)return;const s=snap(),j=JSON.stringify(s);if(!force&&j===last)return;last=j;
+  try{await fb.setDoc(ref(),{...s,name:user.displayName||'Student',updated:fb.serverTimestamp()},{merge:true});msg='Saved'}catch(e){msg='Couldn\'t save just now. It\'ll try again.';last=''}
+  paint();
+}
+async function signIn(){
+  const pr=new fb.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  try{await fb.signInWithPopup(auth,pr)}catch(e){
+    if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return fb.signInWithRedirect(auth,pr);
+    if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){msg=mmsg=e.code==='auth/unauthorized-domain'?'This address isn\'t set up for sign-in yet.':'Sign-in didn\'t work. If it\'s a school account, try a personal Google account.';paint()}
+  }
+}
+function paint(){
+  if(!user){
+    box.innerHTML='<h3>Save across phones (optional)</h3><p>Sign in to keep your journey on every device and, if you want, share it with a mentor. Nothing is shared unless you add a mentor\'s code.</p><button class="btn small" data-s="in">Sign in with Google</button>'+(msg?`<p class="err">${esc(msg)}</p>`:'');
+    mbox.innerHTML='<h3>Your students</h3><p>Sign in to get your mentor code. Students who add it in My journey show up here with their check-in, answers and takeaways.</p><button class="btn small" data-s="in">Sign in with Google</button>'+(mmsg?`<p class="err">${esc(mmsg)}</p>`:'');
+    return;
+  }
+  const ms=(me&&me.mentors)||[],mn=(me&&me.mentorNames)||[];
+  box.innerHTML=`<h3>Synced as ${esc(user.displayName||user.email)}</h3><p>${esc(msg||'Your journey saves to your account.')}</p>
+  <div class="lbl" style="margin-top:8px">Share with a mentor</div>
+  ${ms.length?`<p>Sharing your journey and answers with:</p><div>${ms.map((u,i)=>`<span class="tag2">${esc(mn[i]||'Mentor')} <button class="ghost small" style="padding:2px 8px;border-width:1px" data-s="unlink" data-i="${i}" aria-label="Stop sharing with ${esc(mn[i]||'mentor')}">Stop</button></span>`).join('')}</div>`:'<p>Got a code from a leader? Add it so they can see your journey and follow up with you.</p>'}
+  <div class="row"><input id="sy-code" maxlength="6" placeholder="CODE" aria-label="Mentor code" autocomplete="off"><button class="btn small" data-s="link">Add mentor</button></div>
+  <p class="row" style="margin-top:12px"><button class="ghost small" data-s="out">Sign out</button><button class="ghost small" data-s="del">Delete my saved copy</button></p>`;
+  const code=me&&me.myCode;
+  mbox.innerHTML=`<h3>Your students</h3>${code?`<p>Your mentor code. Students type it in My journey to share with you:</p><div class="code">${esc(code)}</div>`:'<p>Get a code to give students. They choose to add it; you only see students who do.</p><button class="btn small" data-s="code">Get my mentor code</button>'}
+  ${mmsg?`<p class="err">${esc(mmsg)}</p>`:''}
+  ${code?`<div class="row" style="margin-top:10px"><button class="ghost small" data-s="kids">${kids?'Refresh':'Show my students'}</button></div>`:''}
+  ${kids?(kids.length?kids.map(stu).join(''):'<p style="margin-top:10px">No students have added your code yet.</p>'):''}`;
+}
+function stu(k){
+  const M=YC.MODS||[],S=YC.STAGES||[],Bs=YC.BARRIERS||[],W=YC.WORDS||[];
+  const q=id=>(M.find(m=>m.id==id)||{}).q||('Question '+id);
+  const l=k.log||{},done=Object.entries(l.done||{}).sort((a,b)=>a[1]<b[1]?1:-1),st=S.find(x=>x[0]===k.stage);
+  const ans=W.filter(w=>k.answers&&k.answers[w[0]]).map(w=>[w[1],k.answers[w[0]]]);
+  const tk=(l.take||[]).slice().reverse();
+  const when=k.updated&&k.updated.toDate?k.updated.toDate().toLocaleDateString():'';
+  return `<details class="stu"><summary>${esc(k.name||'Student')} <small>· ${esc(st?st[1]:'No check-in yet')}${when?' · active '+esc(when):''}</small></summary>
+  ${(k.bar||[]).length?`<p style="margin:8px 0 0"><b>Holding them back:</b> ${esc((k.bar||[]).map(b=>(Bs.find(x=>x[0]===b)||[0,b])[1]).join(', '))}</p>`:''}
+  <p style="margin:8px 0 0"><b>Explored (${done.length}):</b></p><ul>${done.map(([id,d])=>`<li>${esc(q(id))} <small>${esc(d)}</small></li>`).join('')||'<li>Nothing yet</li>'}</ul>
+  ${ans.length?`<p style="margin:8px 0 0"><b>Their answers:</b></p><ul>${ans.map(([h,t])=>`<li><small>${esc(h)}</small><br>${esc(typeof t==='string'?t:JSON.stringify(t))}</li>`).join('')}</ul>`:''}
+  ${tk.length?`<p style="margin:8px 0 0"><b>Takeaways:</b></p><ul>${tk.map(x=>`<li><small>${esc(x.d)} · ${esc(q(x.mod))}</small><br>${esc(x.t)}</li>`).join('')}</ul>`:''}</details>`;
+}
+async function loadKids(){
+  try{const r=await fb.getDocs(fb.query(fb.collection(db,'users'),fb.where('mentors','array-contains',user.uid)));kids=r.docs.map(d=>d.data()).sort((a,b)=>((b.updated&&b.updated.seconds)||0)-((a.updated&&a.updated.seconds)||0));mmsg=''}
+  catch(e){mmsg='Couldn\'t load students just now.'}
+  paint();
+}
+async function makeCode(){
+  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for(let n=0;n<5;n++){
+    const c=Array.from(crypto.getRandomValues(new Uint32Array(6)),x=>A[x%A.length]).join('');
+    try{const ex=await fb.getDoc(fb.doc(db,'codes',c));if(ex.exists())continue;
+      await fb.setDoc(fb.doc(db,'codes',c),{uid:user.uid,name:user.displayName||'Mentor'});
+      await fb.setDoc(ref(),{myCode:c,name:user.displayName||'Mentor',updated:fb.serverTimestamp()},{merge:true});
+      me=Object.assign(me||{},{myCode:c});mmsg='';kids=[];return paint()}catch(e){mmsg='Couldn\'t make a code just now. Try again.';return paint()}
+  }
+}
+async function link(){
+  const c=(document.getElementById('sy-code').value||'').trim().toUpperCase();
+  if(!/^[A-Z0-9]{6}$/.test(c)){msg='Codes are 6 letters or numbers.';return paint()}
+  try{const d=await fb.getDoc(fb.doc(db,'codes',c));if(!d.exists()){msg='That code wasn\'t found. Check it with your leader.';return paint()}
+    const {uid,name}=d.data(),ms=[...((me&&me.mentors)||[])],mn=[...((me&&me.mentorNames)||[])];
+    if(uid===user.uid){msg='That\'s your own code.';return paint()}
+    if(!ms.includes(uid)){if(ms.length>=5){msg='You can share with up to 5 mentors.';return paint()}ms.push(uid);mn.push(name||'Mentor')}
+    await fb.setDoc(ref(),{mentors:ms,mentorNames:mn},{merge:true});me=Object.assign(me||{},{mentors:ms,mentorNames:mn});await push(true);msg='Shared with '+(name||'your mentor')+'.';paint()}
+  catch(e){msg='Couldn\'t add that code just now.';paint()}
+}
+async function unlink(i){
+  const ms=[...me.mentors],mn=[...(me.mentorNames||[])];ms.splice(i,1);mn.splice(i,1);
+  try{await fb.setDoc(ref(),{mentors:ms,mentorNames:mn},{merge:true});me.mentors=ms;me.mentorNames=mn;msg='Stopped sharing.'}catch(e){msg='Couldn\'t change that just now.'}
+  paint();
+}
+function onClick(e){
+  const b=e.target.closest('button[data-s]');if(!b)return;const a=b.dataset.s;
+  if(a==='in')signIn();else if(a==='out'){fb.signOut(auth)}
+  else if(a==='link')link();else if(a==='unlink')unlink(+b.dataset.i);
+  else if(a==='code')makeCode();else if(a==='kids')loadKids();
+  else if(a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete your saved copy';return}
+    fb.deleteDoc(ref()).then(()=>{msg='Deleted. Your journey is still on this phone.';return fb.signOut(auth)}).catch(()=>{msg='Couldn\'t delete just now.';paint()})}
+}
+box.addEventListener('click',onClick);mbox.addEventListener('click',onClick);
+fb.onAuthStateChanged(auth,async u=>{
+  user=u;me=null;kids=null;last='';
+  if(u){try{const d=await fb.getDoc(ref());me=d.exists()?d.data():{};if(d.exists()){merge(me);YC.repaint&&YC.repaint()}}catch(e){me={}}
+    msg='';await push(true);
+    if(me.myCode&&location.hash==='#mentors')loadKids()}
+  paint();
+});
+paint();
+setInterval(()=>push(),20000);
+addEventListener('hashchange',()=>push());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')push()});
+})();
 </script>
 </body>
 </html>
