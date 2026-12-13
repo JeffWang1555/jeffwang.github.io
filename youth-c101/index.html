@@ -450,24 +450,25 @@ const SHELVES=[
 ];
 const AQ='https://apologeticsqna.com/q/';
 const MODS=[
- {id:1,shelf:'story',q:'What is the purpose of my life?',c:'Life',live:true,blurb:"Who am I, and what am I here for? The big idea: you're not an accident. You were made on purpose, by Someone, for something."},
- {id:2,shelf:'story',q:'Why does life feel so broken?',c:'Sin · Our problem'},
- {id:3,shelf:'story',q:'Is the Bible real?',c:'Revelation'},
- {id:4,shelf:'story',q:'Who was Jesus, really?',c:'Revelation · Jesus'},
- {id:5,shelf:'story',q:'Why did Jesus have to die?',c:'Cross · Resurrection'},
- {id:6,shelf:'story',q:'What would following Jesus change?',c:'Response · New life'},
- {id:7,shelf:'life',q:'Why is it so hard to find real friends?',c:'Friendship'},
- {id:8,shelf:'life',q:'Why should I forgive someone who hurt me?',c:'Forgiveness'},
+ {id:1,refs:'Course 101 ch. 1 Life; D2S SALT 1 "How Valuable Am I?"',shelf:'story',q:'What is the purpose of my life?',c:'Life',live:true,blurb:"Who am I, and what am I here for? The big idea: you're not an accident. You were made on purpose, by Someone, for something."},
+ {id:2,refs:'Course 101 Sin / Our Problem; D2S Life in 6 Words "Sins"',shelf:'story',q:'Why does life feel so broken?',c:'Sin · Our problem'},
+ {id:3,refs:'Course 101 Revelation; D2S Bible Rant; YG2G "The Bible: Puzzle or Passion"',shelf:'story',q:'Is the Bible real?',c:'Revelation'},
+ {id:4,refs:'YG2G "Jesus: Dead or Alive"',shelf:'story',q:'Who was Jesus, really?',c:'Revelation · Jesus'},
+ {id:5,refs:'Course 101 Cross; D2S Life in 6 Words "Paying"',shelf:'story',q:'Why did Jesus have to die?',c:'Cross · Resurrection'},
+ {id:6,refs:'D2S Now Grow "What Does Jesus Really Want From Me?"',shelf:'story',q:'What would following Jesus change?',c:'Response · New life'},
+ {id:7,refs:'D2S SALT 4 "What Makes for Good Relationships?"',shelf:'life',q:'Why is it so hard to find real friends?',c:'Friendship'},
+ {id:8,refs:'D2S Now Grow 1 "Does God Really Love & Forgive Me?"; Live It Up "Free Grace"',shelf:'life',q:'Why should I forgive someone who hurt me?',c:'Forgiveness'},
  {id:9,shelf:'life',q:'Why am I so stressed all the time?',c:'Anxiety · Rest'},
- {id:10,shelf:'life',q:'Am I enough?',c:'Identity'},
+ {id:10,refs:'D2S SALT 1 "How Valuable Am I?"; Hard Questions L4 "True Identity"',shelf:'life',q:'Am I enough?',c:'Identity'},
  {id:11,shelf:'life',q:'How do I deal with pressure from my parents?',c:'Family · Honor'},
  {id:12,shelf:'life',q:'What are grades and college really for?',c:'Success · Calling'},
- {id:13,shelf:'hard',q:'How can a good God allow evil and suffering?',c:'Problem of evil'},
+ {id:13,refs:'D2S SALT 3 "Why Does God Let Bad Things Happen?"',shelf:'hard',q:'How can a good God allow evil and suffering?',c:'Problem of evil'},
  {id:14,shelf:'hard',q:'Is there any evidence for God?',c:'Existence of God',src:'evidence-for-god'},
  {id:15,shelf:'hard',q:"Doesn't science disprove God?",c:'Science · God of the gaps',src:'god-of-the-gaps'},
  {id:16,shelf:'hard',q:"Aren't all religions basically the same?",c:'Worldviews',src:'all-religions-the-same'},
- {id:17,shelf:'hard',q:'Did Jesus really rise from the dead?',c:'Resurrection',src:'did-jesus-rise-from-the-dead'},
- {id:18,shelf:'hard',q:"Hasn't Christianity done more harm than good?",c:'History',src:'christianity-more-harm-than-good'}
+ {id:17,refs:'apologeticsqna.com; YG2G "Jesus: Dead or Alive"',shelf:'hard',q:'Did Jesus really rise from the dead?',c:'Resurrection',src:'did-jesus-rise-from-the-dead'},
+ {id:18,shelf:'hard',q:"Hasn't Christianity done more harm than good?",c:'History',src:'christianity-more-harm-than-good'},
+ {id:19,refs:'D2S SALT 2 "What Happens After We Die?"; YG2G "The Reality of Heaven and Hell"',shelf:'hard',q:'What happens when we die?',c:'Death · Heaven'}
 ];
 const shelfOf=k=>SHELVES.find(x=>x.k===k);
 /* shelves with a ready question go first until every shelf has one */
@@ -574,7 +575,7 @@ function weeksWidget(host,opts={}){
 /* ---------- leader plan ---------- */
 function renderLead(){
   const m=MODS[0];
-  $('#l-num').textContent='Topic '+m.id;$('#l-title').textContent=m.q;$('#l-blurb').textContent=m.blurb;
+  $('#l-num').textContent='Topic '+m.id;$('#l-title').textContent=m.q;$('#l-blurb').textContent=m.blurb+(m.refs?' Sources: '+m.refs+'.':'');
   if(!$('#l-weeks').firstChild)weeksWidget($('#l-weeks'),{id:'age-lead'});
   $('#l-len').innerHTML='<span class="lbl">Length</span>'+Object.entries(LENS).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${st.len==k}">${v.name}</button>`).join('');
   $('#l-set').innerHTML='<span class="lbl">Setting</span>'+Object.entries(SETS).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${st.set==k}">${v.name}</button>`).join('');
@@ -767,7 +768,7 @@ const IDEAS=[
  {side:'m',t:'Clip library',d:'Pick a testimony video to play in the session.',where:'Session plan and presenter'},
  {side:'m',t:'See sent answers',d:'Read what students chose to send, to follow up one-on-one.',where:'Mentor portal'}
 ];
-const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Typed answers','Should they stay private on the phone, or be sent to a leader? Sending them needs a small free backend.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
+const OPENQ=[['Gender and identity','D2S Hard Questions is a 4-week series on gender, sexuality and identity written for Christian students. For seekers, should one standalone Hard questions topic cover it, or leave it to mentors one-on-one?'],['A shelf for new believers','D2S Now Grow (7 questions) fits students who just started following Jesus. Add a fourth shelf, or keep the site for seekers only?'],['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['Typed answers','Should they stay private on the phone, or be sent to a leader? Sending them needs a small free backend.'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
 function paintSitemap(){
   const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
@@ -785,7 +786,7 @@ function paintSitemap(){
     card('Small group discussion','<p>Shared screen, a short talk, then the full question bank.</p>'),
     card('Take a step + explore another','<p>One thing to try this week, then any other question, whenever they are curious.</p>')
   ].join('');
-  $('#sm-shelves').innerHTML=SHELVES.map(sh=>`<div class="c"><b>${sh.name}</b><p>${sh.d}</p>${ul(MODS.filter(m=>m.shelf===sh.k).map(m=>[m.q+(m.src&&!m.live?' (source: apologeticsqna.com)':''),!m.live]))}</div>`).join('');
+  $('#sm-shelves').innerHTML=SHELVES.map(sh=>`<div class="c"><b>${sh.name}</b><p>${sh.d}</p>${ul(MODS.filter(m=>m.shelf===sh.k).map(m=>[`<span${m.live?'':' class="soon"'}>${m.q}${m.live?'':' (coming soon)'}</span>`+(m.refs||m.src?`<br><small style="opacity:.75">Source: ${[m.refs,m.src&&!(m.refs||'').includes('apologeticsqna')?'apologeticsqna.com':''].filter(Boolean).join('; ')}</small>`:''),false]))}</div>`).join('');
   $('#sm-mentor').innerHTML=[
     card('Mentor portal','<p>Linked in the top bar. Students never need it. Includes mentor notes.</p>'),
     card('Pick a topic','<p>Same questions, numbered, each tagged with its shelf and topic (big story ones show their C101 chapter).</p>'+ul(MODS.filter(m=>m.live).map(m=>[`Ready: ${m.id}. ${m.q}`]))),
