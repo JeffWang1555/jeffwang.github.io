@@ -103,6 +103,7 @@ nav .links a{padding:12px 4px}
 .sync .code{font:700 30px/1 Poppins,sans-serif;letter-spacing:.12em;color:var(--teal)}.sync .small{font-size:13px;padding:8px 12px}.sync .err{color:#b3261e}
 .sync .tag2{display:inline-block;background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;margin:0 6px 6px 0}
 .stu{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:10px}.stu summary{cursor:pointer;font-weight:700}.stu small{color:var(--muted)}.stu ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+body:not(.v2on) .v2{display:none!important}
 .team{font-size:14px;color:var(--muted);margin:0 0 16px}.team a{color:var(--teal);font-weight:700}
 .quiet{margin:18px 0 0;font-size:14px;color:#b9cfc6}
 .promise{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
@@ -396,7 +397,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="outline">My journey</div>
       <h1 style="margin:10px 0 14px">Where you've been, <span class="yel">where you're headed</span></h1>
-      <p style="max-width:60ch;color:#dbe7e1">No account needed: this saves on your phone. Want it on every device, or want your mentor to see it? Sign in below. That part is optional.</p>
+      <p style="max-width:60ch;color:#dbe7e1">No account needed. This saves on your phone, and no one else can see it.</p>
       <div class="me-stats" id="me-stats"></div>
     </div>
   </section>
@@ -411,15 +412,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="path" id="me-sugg"></div>
     </div>
     <div>
-      <div id="me-sync" class="sync"></div>
+      <div id="me-sync" class="sync v2"></div>
       <div class="lbl">Badges</div><div class="me-badges" id="me-badges"></div>
-      <div class="lbl" style="margin-top:28px">Save a takeaway</div>
+      <div class="v2"><div class="lbl" style="margin-top:28px">Save a takeaway</div>
       <p style="color:var(--muted);margin:6px 0 10px">Just finished a session with your group? Save one thing you're taking away.</p>
       <select id="me-tmod" aria-label="Which question"></select>
       <textarea id="me-tt" aria-label="Your takeaway" placeholder="One thing I'm taking away..." style="min-height:80px"></textarea>
       <button class="btn" id="me-tsave" style="margin-top:8px">Save</button>
       <div class="lbl" style="margin-top:28px">Your words</div>
-      <div id="me-words"></div>
+      <div id="me-words"></div></div>
       <p style="margin-top:26px"><button class="ghost" id="me-clear" style="color:var(--muted);font-size:13px;padding:8px 14px">Clear my journey on this phone</button></p>
     </div>
   </div></section>
@@ -474,7 +475,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div>
         <p class="team">For the planning team: <a href="#sitemap">Site map</a> · <a href="#flows">Compare flows</a></p>
-        <div id="m-students" class="sync"></div>
+        <div id="m-students" class="sync v2"></div>
         <div class="lbl">Mentor notes</div>
         <ul class="rules" id="rules"></ul>
       </div>
@@ -574,6 +575,8 @@ const HOW=[['Watch','A short hook about your own life. No lectures.'],['Think','
 /* Module 1 steps: mins per length (0 = skipped); notes per setting */
 const REEL={url:'https://www.instagram.com/reel/DfAaN4RpNSf/',by:'Chris Olson (@projectppr)'};
 const EMBED=/(^|\.)github\.io$/.test(location.hostname);
+/* V2 features (sign-in, mentor codes, student typing) are built but hidden for the prototype test. Set true to bring them back. */
+const V2=false;document.body.classList.toggle('v2on',V2);
 const reelCard=()=>EMBED?`<div class="reelwrap"><iframe src="${REEL.url}embed/" title="Reel by ${REEL.by}" allowfullscreen loading="lazy" scrolling="no"></iframe></div>`:`<a class="reel" href="${REEL.url}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span class="rt"><b>Watch the reel</b><small>Opens on Instagram</small><small>By ${REEL.by}</small></span></a>`;
 const PH=(type,len,desc)=>`<div class="ph"><span class="ic" aria-hidden="true">&#9654;</span><div><b>Placeholder · ${type} · ${len}</b><p>${desc}</p></div></div>`;
 const GEN=['So God created mankind in his own image.','Genesis 1:27'];
@@ -742,7 +745,7 @@ const EXP=[
  {id:'options',q:1,sky:false,html:`<div class="lbl">Two options</div><h2 style="font-size:clamp(30px,5vw,60px)">What am I?</h2><p class="lead">Tap the one that feels more true to you.</p><div class="choose pick" id="x-opt"><button class="card" data-v="1"><span class="lbl">Option 1</span><p>I'm a really complex machine, here by time and chance. Meaning is whatever I make up. When I die, that's it, like a stone skipped across a pond that sinks without a trace.</p></button><button class="card" data-v="2"><span class="lbl">Option 2</span><p>I'm more than a machine. I was made on purpose, by Someone, so my life has meaning I didn't have to invent.</p></button></div><div class="echo" id="x-optecho"></div>`,init:initOpt},
  {id:'hunger',sky:true,html:`<div class="lbl">Clues inside us</div><p class="lead">We all want things a machine wouldn't need: to be loved for who we are, to matter, for life to be fair, to belong.</p><h2>Hunger points to food</h2><p class="lead">C. S. Lewis noticed that hunger suggests food exists, and thirst suggests water exists. Maybe our hunger for meaning points to Someone who can actually satisfy it.</p>`},
  {id:'purpose',sky:false,html:`<div class="lbl">The Bible's first page</div><h2>Made on purpose</h2>${V('So God created mankind in his own image.','Genesis 1:27')}<p class="lead" style="margin-top:16px">You reflect him, the way a kid resembles a parent. Your worth isn't earned by grades, college acceptances, followers, looks or making your parents proud. It was given to you before you did anything.</p>`},
- {id:'take',sky:true,html:`<div class="lbl">1-minute takeaway</div><h2 style="font-size:clamp(28px,4.5vw,56px)">What's one thing you're taking away?</h2><p class="lead">Say it out loud to the person next to you. Want to remember it? Later, on your own phone, open <b>My journey</b> and save it there.</p><p class="lead" style="color:var(--yel)">${EMBED?location.host+location.pathname.replace(/index\.html$/,'')+'#me':'Youth C101 › My journey'}</p>`},
+ {id:'take',sky:true,html:`<div class="lbl">1-minute takeaway</div><h2 style="font-size:clamp(28px,4.5vw,56px)">What's one thing you're taking away?</h2><p class="lead">Say it out loud to the person next to you.</p>${V2?`<p class="lead">Want to remember it? Later, on your own phone, open <b>My journey</b> and save it there.</p><p class="lead" style="color:var(--yel)">${EMBED?location.host+location.pathname.replace(/index\.html$/,'')+'#me':'Youth C101 › My journey'}</p>`:''}`},
  {id:'testi',sky:true,html:`<div class="lbl">Real story</div><h2 style="font-size:clamp(28px,4.5vw,56px)">"I thought I had to earn it"</h2>${PH('Student testimony video','60 to 90 sec','A high schooler on a time they felt they only mattered for grades, looks or followers, and what changed when they heard they were made on purpose.')}`},
  {id:'reflect',sky:true,html:`<div class="lbl">Your turn</div><h2 style="font-size:clamp(28px,4.5vw,56px)">I feel most like I matter when...</h2><label for="x-ref" class="lead" style="display:block;margin-bottom:10px">Finish the sentence. Only you can see this; it stays on this device.</label><textarea id="x-ref"></textarea><div class="saved" id="x-saved"></div>`,init:initRef},
  {id:'genesis',d:1,sky:false,html:`<div class="lbl">Go deeper</div><h2>Read it yourself</h2><p class="lead">The Bible's first page is short. Read it and count how many times God calls what he made "good."</p><p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 'Roboto Condensed',sans-serif;text-transform:uppercase" href="https://www.biblegateway.com/passage/?search=Genesis+1&amp;version=NIV" target="_blank" rel="noopener">Read Genesis 1</a></p><p class="lead" style="font-size:16px;color:#b9cfc6">Opens in a new tab. It takes about five minutes.</p>`},
@@ -825,7 +828,7 @@ function openStage(m,start){
   const S=$('#stage');S.classList.add('on');S.classList.remove('shownotes');
   $('#s-notes').style.display=m==='present'?'':'none';
   $('#s-timerbox').style.display=m==='present'||m==='video'?'flex':'none';
-  slides=m==='video'?videoSlides():m==='present'?presentSlides():m==='setup'?SETUP:PLANS[st.time].split(' ').filter(id=>st.who==='solo'||!['reflect','deep1','deep2'].includes(id)).map(id=>EXP.find(x=>x.id===id));
+  slides=m==='video'?videoSlides():m==='present'?presentSlides():m==='setup'?SETUP:PLANS[st.time].split(' ').filter(id=>(V2&&st.who==='solo')||!['reflect','deep1','deep2'].includes(id)).map(id=>EXP.find(x=>x.id===id));
   if(m==='explore'&&st.who!=='solo')slides.push(EXP.find(x=>x.id==='take'));
   if((m==='video'||m==='present')&&st.set!=='one')slides.push({take:1});
   if(m==='explore'&&location.hash!=='#explore-'+st.mod)history.replaceState(null,'','#explore-'+st.mod);
@@ -900,7 +903,7 @@ const IDEAS=[
  {side:'m',t:'Clip library',d:'Pick a testimony video to play in the session.',where:'Session plan and presenter'},
  {side:'m',t:'Mentor nudges',d:'A gentle "haven\'t seen you in a while" note, or a suggested next question sent from the mentor view.',where:'Lead · Your students'}
 ];
-const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['School Google accounts','Sign-in uses Google. Many school-issued accounts block outside sign-ins, so students may need a personal Gmail. Add an email-link sign-in as a backup?'],['Who can be a mentor','Today anyone signed in can make a mentor code, and a student only shares by typing a code their mentor gives them. Limit codes to an approved list of leaders?'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
+const OPENQ=[['Topic flow','Three ways into a topic are on the <a href="#flows">Compare flows</a> page: ask first, start with defaults, or pick a ready-made path. Which one should the whole site use?'],['Videos to film','Yellow dashed placeholders mark where a video would help: welcome, topic trailer, student testimony, street interviews, closing clip. Nothing is filmed yet.'],['Shelf order','Real life is listed first so newcomers see something close to their own life. Is that the right front door, or should the big story lead?'],['Hard questions source','Each one is drafted from apologeticsqna.com and repackaged for high schoolers (reel, poll, talk questions). Until one is built, its card links to the long answer there.'],['Real life topics','Which six matter most to your students? Current picks: friends, forgiveness, stress, identity, parent pressure, grades and college.'],['Testimony videos','Who records them, and how do we get student and parent consent to post them?'],['V2: School Google accounts','Sign-in uses Google. Many school-issued accounts block outside sign-ins, so students may need a personal Gmail. Add an email-link sign-in as a backup?'],['V2: Who can be a mentor','Today anyone signed in can make a mentor code, and a student only shares by typing a code their mentor gives them. Limit codes to an approved list of leaders?'],['Series name','Youth C101 is a working name. Options in the deck: Life 101, Big Questions, The Why, Asking for a Friend.']];
 function paintSitemap(){
   const card=(t,body)=>`<div class="c"><b>${t}</b>${body}</div>`;
   const ul=a=>`<ul>${a.map(x=>`<li${x[1]?' class="soon"':''}>${x[0]}${x[1]?' (coming soon)':''}</li>`).join('')}</ul>`;
@@ -908,8 +911,8 @@ function paintSitemap(){
     card('Homepage','<p>Kept simple on purpose: a welcome line, one <b>Try it · 3 min</b> button (straight into the ready question) and a small "see all the questions" link.</p>'),
     card('1. Pick a question',ul(SHELVES.map(sh=>{const ms=MODS.filter(m=>m.shelf===sh.k);return[`${sh.name}: ${ms.length}, ${ms.filter(m=>m.live).length} ready`]}))+'<p>Search and shelf filters. Ready ones first, the rest dimmed.</p>'),
     card('2. How much time?',ul([['3 minutes'],['15 minutes'],['30 minutes']])),
-    card('Go, on your own phone','<p>Self-paced, one idea per screen, with typing boxes for reflection. Students never pick group size or style; that is the leader\'s job.</p>'),
-    card('Finish → My journey','<p>Progress, saved answers, badges, a check-in, and suggestions that point only to ready questions.</p>')
+    card('Go, on your own phone','<p>Self-paced, one idea per screen'+(V2?', with typing boxes for reflection':', no typing')+'. Students never pick group size or style; that is the leader\'s job.</p>'),
+    card('Finish → My journey','<p>Progress, badges, a check-in, and suggestions that point only to ready questions.</p>')
   ].join('');
   $('#sm-modes').innerHTML=[
     card('Self-paced','<p>One idea per screen on your own phone: reel, life in weeks, poll, two options, reflection box. 30 minutes adds go-deeper writing.</p>'),
@@ -917,9 +920,9 @@ function paintSitemap(){
     card('Talk from the front','<p>Shared screen with every talk point and one question. Uses the mentor presenter.</p>'),
     card('Small group discussion','<p>Shared screen, a short talk, then the full question bank.</p>'),
     card('Take a step + explore another','<p>One thing to try this week, then any other question, whenever they are curious.</p>'),
-    card('Typing depends on the setting','<p>On your own: typing boxes for reflection. Any group: no typing, phones away; it ends on a 1-minute takeaway (say it out loud, save it later in My journey).</p>'),
-    card('My journey','<p>No account needed, saved on the phone: questions explored, answers and takeaways, weeks in a row, '+BADGES.length+' badges, a "where am I?" check-in ('+STAGES.length+' stages) and '+BARRIERS.length+' "what\'s holding you back" taps that suggest the next questions.</p>'),
-    card('Optional sign-in','<p>Sign in with Google to sync My journey across phones. Then type your mentor\'s 6-letter code to let them see your journey and answers. You can stop sharing or delete your saved copy anytime.</p>')
+    card('No typing for now','<p>Any group: phones away; it ends on a 1-minute takeaway said out loud. Typing boxes are built but hidden until V2.</p>'),
+    card('My journey','<p>No account needed, saved on the phone: questions explored, weeks in a row, '+BADGES.length+' badges, a "where am I?" check-in ('+STAGES.length+' stages) and '+BARRIERS.length+' "what\'s holding you back" taps that suggest the next questions.</p>'),
+    card('V2 (built, hidden): Optional sign-in','<p>Sign in with Google to sync My journey across phones. Then type your mentor\'s 6-letter code to let them see your journey and answers. You can stop sharing or delete your saved copy anytime.</p>')
   ].join('');
   $('#sm-shelves').innerHTML=SHELVES.map(sh=>`<div class="c"><b>${sh.name}</b><p>${sh.d}</p>${ul(MODS.filter(m=>m.shelf===sh.k).map(m=>[`<span${m.live?'':' class="soon"'}>${m.q}${m.live?'':' (coming soon)'}</span>`+(m.refs||m.src?`<br><small style="opacity:.75">Source: ${[m.refs,m.src&&!(m.refs||'').includes('apologeticsqna')?'apologeticsqna.com':''].filter(Boolean).join('; ')}</small>`:''),false]))}</div>`).join('');
   $('#sm-mentor').innerHTML=[
@@ -928,7 +931,7 @@ function paintSitemap(){
     card('2. Group size × length',`<p>${Object.keys(SETS).length} sizes × ${Object.keys(LENS).length} lengths = ${Object.keys(SETS).length*Object.keys(LENS).length} plans, one tap.</p>`+ul(Object.values(SETS).map(v=>[v.name]))),
     card('3. Plan','<p>Timed steps, notes for that group size, script, verses, video placeholders, copy-guide button.</p>'),
     card('4. Run it','<p><b>Run it</b>: you lead on the shared screen (big group = talk from the front, smaller = discussion). Or <b>Run as video with pauses</b>. Groups end on a 1-minute spoken takeaway, no phones.</p>'),
-    card('Your students','<p>On the Lead page: sign in, get your 6-letter mentor code, give it to a student. Once they add it, you see their check-in, what\'s holding them back, questions explored, answers and takeaways, to follow up one-on-one.</p>')
+    card('V2 (built, hidden): Your students','<p>On the Lead page: sign in, get your 6-letter mentor code, give it to a student. Once they add it, you see their check-in, what\'s holding them back, questions explored, answers and takeaways, to follow up one-on-one.</p>')
   ].join('');
   const idea=i=>`<div class="c"><b>Idea: ${i.t}</b><p>${i.d}</p><small>Fits at: ${i.where}</small></div>`;
   $('#sm-ideas-s').innerHTML=IDEAS.filter(i=>i.side==='s').map(idea).join('');
@@ -988,7 +991,7 @@ const STAGES=[['curious','Just curious','Not sure what I think'],['exploring','E
 const BARRIERS=[['exist',"Not sure God exists",[14,15,13]],['science','Science and faith',[15,14]],['suffering','Why there\'s so much pain',[13,2]],['bible','Can I trust the Bible?',[3,17]],['religions','Other religions',[16,4]],['church','Christians or church let me down',[18,8]],['enough',"I don't feel good enough",[10,8,1]],['family','Family pressure',[11,12]],['stress','Too stressed or busy',[9,12]],['identity','Gender and sexuality',[25,10]],['death','What happens after we die',[19,5]],['jesus','Who Jesus really is',[4,17,5]]];
 const STAGE_PICKS={curious:[1,7,10,9],exploring:[2,3,4,14],considering:[5,6,17],new:[20,21,22],following:[22,23,24,21]};
 const WORDS=[['ref','I feel most like I matter when...',1],['d1',"A big question I've had at 2 a.m.",1],['d2','If I was made on purpose, this week would change...',1]];
-const BADGES=[['First step','Finished your first question',l=>Object.keys(l.done).length>=1],['Curious','Explored 3 questions',l=>Object.keys(l.done).length>=3],['Honest','Wrote your first answer',l=>WORDS.some(w=>store.get(w[0],''))||l.take.length>0],['Checked in','Shared where you are',()=>!!store.get('stage',null)],['Shelf hopper','Questions from 3 shelves',l=>new Set(Object.keys(l.done).map(id=>(MODS.find(m=>m.id==id)||{}).shelf)).size>=3],['Regular','3 weeks in a row',l=>weekStreak(l)>=3]];
+const BADGES=[['First step','Finished your first question',l=>Object.keys(l.done).length>=1],['Curious','Explored 3 questions',l=>Object.keys(l.done).length>=3],['Honest','Wrote your first answer',l=>WORDS.some(w=>store.get(w[0],''))||l.take.length>0],['Checked in','Shared where you are',()=>!!store.get('stage',null)],['Shelf hopper','Questions from 3 shelves',l=>new Set(Object.keys(l.done).map(id=>(MODS.find(m=>m.id==id)||{}).shelf)).size>=3],['Regular','3 weeks in a row',l=>weekStreak(l)>=3]].filter(b=>V2||b[0]!=='Honest');
 function suggestions(){
   const l=LOG(),stg=store.get('stage',null),bar=store.get('bar',[]),score={};
   bar.forEach(k=>{const b=BARRIERS.find(x=>x[0]===k);b&&b[2].forEach((id,i)=>score[id]=(score[id]||0)+3-i)});
@@ -997,7 +1000,7 @@ function suggestions(){
 }
 function paintMe(){
   const l=LOG(),n=Object.keys(l.done).length,words=WORDS.filter(w=>store.get(w[0],'')).length+l.take.length;
-  $('#me-stats').innerHTML=[[n,'questions explored'],[words,'answers saved'],[weekStreak(l),'weeks in a row'],[BADGES.filter(b=>b[2](l)).length+'/'+BADGES.length,'badges']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  $('#me-stats').innerHTML=[[n,'questions explored'],...(V2?[[words,'answers saved']]:[]),[weekStreak(l),'weeks in a row'],[BADGES.filter(b=>b[2](l)).length+'/'+BADGES.length,'badges']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
   const stg=store.get('stage',null),bar=store.get('bar',[]);
   $('#me-stage').innerHTML=STAGES.map(([k,a,b])=>`<button data-stage="${k}" aria-pressed="${stg===k}">${a}<small>${b}</small></button>`).join('');
   $('#me-bar').innerHTML=BARRIERS.map(([k,a])=>`<button data-bar="${k}" aria-pressed="${bar.includes(k)}">${a}</button>`).join('');
@@ -1040,7 +1043,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 route();
-window.YC={repaint:route,MODS,STAGES,BARRIERS,WORDS};
+window.YC={repaint:route,MODS,STAGES,BARRIERS,WORDS,V2};
 }
 </script>
 <script>
@@ -1048,6 +1051,7 @@ window.YC={repaint:route,MODS,STAGES,BARRIERS,WORDS};
 (async()=>{
 const box=document.getElementById('me-sync'),mbox=document.getElementById('m-students');
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(!(window.YC&&window.YC.V2))return;
 if(!/(^|\.)github\.io$/.test(location.hostname)){
   box.innerHTML='<h3>Save across phones</h3><p>Optional Google sign-in, to sync your journey and share it with a mentor, works on the live site.</p>';
   mbox.innerHTML='<h3>Your students</h3><p>Sign in on the live site to get your mentor code and see the students who share their journey with you.</p>';
